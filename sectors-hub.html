@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Our Sectors — ContexQ Interactive Hub</title>
+  <link rel="stylesheet" href="hub.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Syne:wght@400;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- bg particle canvas -->
+<canvas id="bgCanvas"></canvas>
+
+<!-- NAV -->
+<nav class="hub-nav" id="hubNav">
+  <a href="index.html" class="hub-logo">
+    <span class="logo-mark">CQ</span>
+    <span class="logo-text">ContexQ</span>
+  </a>
+  <div class="hub-nav-center">
+    <span class="hub-nav-title">INTERACTIVE SECTORS HUB</span>
+  </div>
+  <div class="hub-nav-right">
+    <a href="index.html" class="btn-ghost-sm">← Overview</a>
+    <a href="#" class="btn-primary-sm">Request Demo</a>
+  </div>
+</nav>
+
+<!-- APP SHELL: full width, globe centred -->
+<main class="hub-shell">
+
+  <!-- CENTER STAGE: Three.js globe lives here -->
+  <div class="hub-stage" id="hubStage">
+    <div class="globe-wrap" id="globeWrap">
+      <!-- Three.js canvas injected by JS -->
+      <canvas id="globeCanvas"></canvas>
+      <!-- Segment labels overlaid on globe — clickable shortcuts -->
+      <div class="seg-labels" id="segLabels">
+        <div class="seg-label-pill seg-label-top"    data-action="usecases">Use Cases</div>
+        <div class="seg-label-pill seg-label-right"  data-action="sectors">Sectors</div>
+        <div class="seg-label-pill seg-label-bottom" data-action="purpose">Purpose</div>
+        <div class="seg-label-pill seg-label-left"   data-action="team">Team</div>
+      </div>
+      <!-- Mission text in center -->
+      <div class="globe-center-text" id="globeCenterText">
+        <div class="gct-mission">Our Mission</div>
+        <div class="gct-main">Empowering<br/>Fintech</div>
+        <div class="gct-sub">with AI Innovation</div>
+      </div>
+      <!-- Active sector badge -->
+      <div class="globe-active-badge" id="globeActiveBadge"></div>
+    </div>
+
+    <!-- Hint shown before any pill is clicked -->
+    <div class="hub-hint" id="hubHint">
+      <p>Click a label on the globe to explore</p>
+    </div>
+  </div>
+
+</main>
+
+<!-- GLOBE INFO PANE: Purpose / Team / Use Cases overview -->
+<div class="globe-info-pane" id="globeInfoPane">
+  <div class="gip-header">
+    <div class="gip-badge" id="gipBadge">Purpose</div>
+    <h2 id="gipTitle">Our Purpose</h2>
+    <button class="gip-close" id="gipClose" title="Close">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+  <div class="gip-body" id="gipBody"></div>
+</div>
+
+<!-- Scripts: Three.js first, then GSAP, then our hub logic -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="hub.js"></script>
+</body>
+</html>

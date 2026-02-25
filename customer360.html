@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer 360 — ContexQ</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="usecase.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Syne:wght@400;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<nav class="nav" id="mainNav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo">
+      <span class="logo-mark">CQ</span>
+      <span class="logo-text">ContexQ</span>
+    </a>
+    <ul class="nav__links">
+      <li><a href="index.html">Overview</a></li>
+      <li class="has-dropdown">
+        <a href="sectors-hub.html">Sectors <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></a>
+        <div class="dropdown">
+          <a href="sectors-hub.html" style="font-weight:700;color:#1a56db;">⬡ Interactive Sectors Hub</a>
+          <a href="sectors.html#banking">Banking &amp; Financial Services</a>
+          <a href="sectors.html#insurance">Insurance</a>
+          <a href="sectors.html#telecom">Telecom</a>
+          <a href="sectors.html#supply-chain">Supply Chain</a>
+          <a href="sectors.html#government">Government</a>
+        </div>
+      </li>
+      <li class="has-dropdown">
+        <a href="#" class="active">Solutions <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></a>
+        <div class="dropdown">
+          <a href="usecase.html">Financial Crime</a>
+          <a href="customer360.html" class="active">Customer 360</a>
+          <a href="supplychain.html">Supply Chain Risk</a>
+          <a href="kyc.html">KYC &amp; Compliance</a>
+        </div>
+      </li>
+      <li><a href="#">Platform</a></li>
+      <li><a href="#">Resources</a></li>
+    </ul>
+    <div class="nav__cta">
+      <a href="#" class="btn btn--ghost">Sign In</a>
+      <a href="#" class="btn btn--primary">Request Demo</a>
+    </div>
+  </div>
+</nav>
+
+<section class="uc-hero" style="--hero-accent:#3b82f6;">
+  <div class="container">
+    <div class="uc-hero__content">
+      <div class="breadcrumb animate-in" data-delay="0">
+        <a href="sectors-hub.html">All Sectors</a>
+        <span>/</span>
+        <span>Customer 360</span>
+      </div>
+      <div class="section-label light animate-in" data-delay="50">USE CASE</div>
+      <h1 class="animate-in" data-delay="100">
+        One Unified Customer View <span class="gradient-text">Across Every Channel</span>
+      </h1>
+      <p class="animate-in" data-delay="200">
+        Your customers exist in a dozen systems — CRM, core banking, digital, branch, and third-party data. ContexQ resolves them all into a single, living entity that powers personalisation, risk decisions, and service at scale.
+      </p>
+      <div class="uc-hero__actions animate-in" data-delay="300">
+        <a href="#" class="btn btn--primary btn--lg">Request a Demo</a>
+        <a href="#" class="btn btn--ghost btn--lg light">Download Solution Brief</a>
+      </div>
+      <div class="uc-hero__stats animate-in" data-delay="400">
+        <div class="uh-stat"><div class="uh-stat-val">360°</div><div class="uh-stat-label">Unified Customer View</div></div>
+        <div class="uh-stat"><div class="uh-stat-val">40%</div><div class="uh-stat-label">Increase in Cross-Sell</div></div>
+        <div class="uh-stat"><div class="uh-stat-val">60%</div><div class="uh-stat-label">Faster Onboarding</div></div>
+      </div>
+    </div>
+    <div class="uc-hero__visual animate-in" data-delay="200">
+      <div class="uc-graph-demo">
+        <div class="ugd-title">Customer Entity Resolution</div>
+        <canvas id="fraudGraph"></canvas>
+        <div class="ugd-legend">
+          <span class="legend-dot" style="background:#3b82f6;box-shadow:0 0 6px #3b82f6"></span>Golden Record
+          <span class="legend-dot normal"></span>Data Source
+          <span class="legend-dot flagged"></span>Conflict Resolved
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--white belief">
+  <div class="container">
+    <div class="belief__inner">
+      <div class="belief__content">
+        <div class="section-label">OUR BELIEF</div>
+        <h2 class="section-title">What We Believe About <span class="gradient-text">Customer Intelligence</span></h2>
+        <div class="belief-points">
+          <div class="belief-point animate-on-scroll">
+            <div class="bp-number">01</div>
+            <div>
+              <h4>Fragmented identity is the root of all poor CX</h4>
+              <p>When your CRM has one version of a customer and your core banking system has another, every downstream decision — pricing, risk, service — is compromised. The problem starts at the identity layer.</p>
+            </div>
+          </div>
+          <div class="belief-point animate-on-scroll">
+            <div class="bp-number">02</div>
+            <div>
+              <h4>A 360 view must be real-time, not a nightly batch</h4>
+              <p>A customer profile that's 24 hours old is a liability in a real-time world. ContexQ resolves entity updates as they happen — so every interaction is informed by the most current context available.</p>
+            </div>
+          </div>
+          <div class="belief-point animate-on-scroll">
+            <div class="bp-number">03</div>
+            <div>
+              <h4>Household and relationship context multiplies value</h4>
+              <p>Understanding a customer in isolation misses the full picture. Household linkage, beneficial ownership, and relationship graphs unlock cross-sell, concentration risk, and retention signals invisible to single-entity views.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="belief__visual animate-on-scroll">
+        <div class="b-visual-card">
+          <div class="bvc-header">ContexQ Resolves What MDM Leaves Fragmented</div>
+          <div class="bvc-comparison">
+            <div class="bvc-col">
+              <div class="bvc-col-title red">Legacy MDM</div>
+              <div class="bvc-item bvc-miss">John Smith (CRM)</div>
+              <div class="bvc-item bvc-miss">J. Smith (Core Banking)</div>
+              <div class="bvc-item bvc-miss">SMITH J (KYC System)</div>
+              <div class="bvc-item bvc-miss">John S. (Mobile App)</div>
+              <div class="bvc-note red">4 duplicate records — no linkage</div>
+            </div>
+            <div class="bvc-arrow-col">→</div>
+            <div class="bvc-col">
+              <div class="bvc-col-title blue">ContexQ Golden Record</div>
+              <div class="bvc-item bvc-detect">Resolved: John Smith</div>
+              <div class="bvc-item bvc-detect">All products linked</div>
+              <div class="bvc-item bvc-detect">Household: 3 members</div>
+              <div class="bvc-item bvc-detect">Risk profile unified</div>
+              <div class="bvc-note blue">Single entity — full context</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--light challenges">
+  <div class="container">
+    <div class="section-label" style="text-align:center">GLOBAL CHALLENGES WE'VE HEARD</div>
+    <h2 class="section-title" style="text-align:center">What Enterprises Are Telling Us About Customer Data</h2>
+    <p class="section-sub">These are direct pain points from CDOs, CX heads, and data teams at banks, insurers, and telcos globally.</p>
+    <div class="challenge-grid">
+      <div class="challenge-card animate-on-scroll">
+        <div class="cc-quote">"</div>
+        <p>We have the same customer in 14 different systems. We can't even tell you what products they hold across all of them without a week of data reconciliation.</p>
+        <div class="cc-source">Chief Data Officer, Global Retail Bank</div>
+      </div>
+      <div class="challenge-card animate-on-scroll">
+        <div class="cc-quote">"</div>
+        <p>We're personalising based on a profile that's 48 hours stale. In mobile banking that's an eternity — we're showing the wrong offers at the wrong moment.</p>
+        <div class="cc-source">Head of Digital, Tier-2 Bank</div>
+      </div>
+      <div class="challenge-card animate-on-scroll">
+        <div class="cc-quote">"</div>
+        <p>Our relationship managers have no idea about the full household picture. We're leaving revenue on the table because we can't see connections that exist in our own data.</p>
+        <div class="cc-source">Head of Private Banking, Regional Bank</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--white pain-solution">
+  <div class="container">
+    <div class="pain-solution__header">
+      <div class="section-label">HOW CONTEXQ SOLVES IT</div>
+      <h2 class="section-title">From Pain Point <span class="gradient-text">to Resolution</span></h2>
+      <p class="section-sub">Click each challenge to see exactly how ContexQ addresses it.</p>
+    </div>
+    <div class="accordion-grid">
+      <div class="accordion-item">
+        <button class="accordion-trigger">
+          <span>Challenge 1: Fragmented Identity Across Dozens of Systems</span>
+          <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <div class="ab-grid">
+              <div class="ab-col problem"><h5>The Problem</h5><p>The same customer exists under different formats across CRM, core banking, digital, and KYC systems. Reconciling them is manual, slow, and error-prone.</p></div>
+              <div class="ab-col solution"><h5>ContexQ Solution</h5><p>Probabilistic and deterministic entity resolution links records across all systems in real time. A single golden record is created, updated continuously, and made available to every downstream system via API.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger">
+          <span>Challenge 2: Stale Profiles Driving Poor Personalisation</span>
+          <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <div class="ab-grid">
+              <div class="ab-col problem"><h5>The Problem</h5><p>Batch MDM processes produce customer profiles that are hours or days old. Real-time channels — mobile, digital, contact centre — are serving stale context.</p></div>
+              <div class="ab-col solution"><h5>ContexQ Solution</h5><p>Event-driven entity resolution processes updates in milliseconds. The golden record reflects every interaction as it occurs — delivering live context to personalisation engines, risk systems, and CX platforms.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger">
+          <span>Challenge 3: Missing Household and Relationship Context</span>
+          <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <div class="ab-grid">
+              <div class="ab-col problem"><h5>The Problem</h5><p>Individual customer views miss the household unit, beneficiary relationships, and cross-product ownership — hiding concentration risks and cross-sell opportunity.</p></div>
+              <div class="ab-col solution"><h5>ContexQ Solution</h5><p>Relationship graph links customers to household members, corporate entities, and beneficial owners. Household CLV, concentration exposure, and relationship-level opportunity are computed and surfaced automatically.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger">
+          <span>Challenge 4: No Single Source of Truth for Customer Risk</span>
+          <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <div class="ab-grid">
+              <div class="ab-col problem"><h5>The Problem</h5><p>Risk scores are calculated in product silos. The credit team, AML team, and fraud team each have a different view of the same customer — none of them complete.</p></div>
+              <div class="ab-col solution"><h5>ContexQ Solution</h5><p>A unified customer risk profile aggregates signals from credit, fraud, AML, and behavioural sources into a single, explainable risk view — accessible to all teams via a shared API.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--light cx-expectations">
+  <div class="container">
+    <div class="section-label" style="text-align:center">CUSTOMER EXPECTATIONS</div>
+    <h2 class="section-title" style="text-align:center">What Teams Actually Want <span class="gradient-text">to See</span></h2>
+    <div class="cx-grid">
+      <div class="cx-card animate-on-scroll">
+        <div class="cx-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#EFF6FF"/><circle cx="16" cy="12" r="4" stroke="#1a56db" stroke-width="1.5"/><path d="M8 26c0-4.418 3.582-8 8-8s8 3.582 8 8" stroke="#1a56db" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <h4>One profile, not fourteen</h4>
+        <p>Teams want a single place to see everything about a customer — all products, all interactions, all relationships — without switching between systems.</p>
+        <div class="cx-metric"><span class="cx-metric-val">14→1</span><span class="cx-metric-label">system lookups eliminated</span></div>
+      </div>
+      <div class="cx-card animate-on-scroll">
+        <div class="cx-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#EFF6FF"/><path d="M6 16a10 10 0 1020 0 10 10 0 00-20 0z" stroke="#1a56db" stroke-width="1.5"/><path d="M16 10v6l4 2" stroke="#1a56db" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <h4>Real-time, not overnight</h4>
+        <p>CX and risk teams need profiles that update as interactions happen — not batch jobs that deliver yesterday's picture to today's decisions.</p>
+        <div class="cx-metric"><span class="cx-metric-val">&lt;50ms</span><span class="cx-metric-label">entity resolution latency</span></div>
+      </div>
+      <div class="cx-card animate-on-scroll">
+        <div class="cx-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#EFF6FF"/><path d="M8 16h16M16 8v16" stroke="#1a56db" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <h4>Household and network context</h4>
+        <p>The relationship graph — who is connected to this customer, through what products, and with what risk exposure — surfaced automatically for every interaction.</p>
+        <div class="cx-metric"><span class="cx-metric-val">40%</span><span class="cx-metric-label">more cross-sell identified</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section metrics">
+  <div class="container">
+    <div class="section-label light" style="text-align:center">CUSTOMER OUTCOMES</div>
+    <h2 class="section-title light" style="text-align:center">What Enterprises Achieve with ContexQ Customer 360</h2>
+    <div class="metrics-grid" style="margin-top:3rem;">
+      <div class="metric animate-on-scroll"><div class="metric-value" data-target="60">0</div><div class="metric-suffix">%</div><div class="metric-label">Faster Customer Onboarding</div></div>
+      <div class="metric animate-on-scroll"><div class="metric-value" data-target="40">0</div><div class="metric-suffix">%</div><div class="metric-label">Increase in Cross-Sell Revenue</div></div>
+      <div class="metric animate-on-scroll"><div class="metric-value" data-target="50">0</div><div class="metric-suffix">ms</div><div class="metric-label">Entity Resolution Latency</div></div>
+      <div class="metric animate-on-scroll"><div class="metric-value" data-target="95">0</div><div class="metric-suffix">%</div><div class="metric-label">Duplicate Record Elimination</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section cta-band">
+  <div class="container">
+    <div class="cta-band__inner">
+      <div class="section-label light">SEE IT IN ACTION</div>
+      <h2>See ContexQ Build a<br/><span class="gradient-text">Customer 360 in Real Time</span></h2>
+      <p>In a 30-minute demo, we'll resolve your customer data across sources and show you the unified entity graph — using your data or our synthetic dataset.</p>
+      <div class="cta-band__actions">
+        <a href="#" class="btn btn--primary btn--lg">Book a Demo</a>
+        <a href="#" class="btn btn--ghost btn--lg light">Download Solution Brief</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a href="index.html" class="nav__logo"><span class="logo-mark">CQ</span><span class="logo-text">ContexQ</span></a>
+        <p>From Fragmented Data to Explainable Intelligence.</p>
+        <div class="footer__social"><a href="#">Li</a><a href="#">Tw</a><a href="#">Gh</a></div>
+      </div>
+      <div class="footer__cols">
+        <div class="footer__col"><h5>Platform</h5><a href="#">Entity Resolution</a><a href="#">Dynamic Graph</a><a href="#">Contextual AI</a></div>
+        <div class="footer__col"><h5>Solutions</h5><a href="usecase.html">Financial Crime</a><a href="customer360.html">Customer 360</a><a href="supplychain.html">Supply Chain Risk</a><a href="kyc.html">KYC &amp; Compliance</a></div>
+        <div class="footer__col"><h5>Company</h5><a href="#">About</a><a href="#">Careers</a><a href="#">Contact</a></div>
+        <div class="footer__col"><h5>Resources</h5><a href="#">Documentation</a><a href="#">Case Studies</a><a href="#">Partners</a></div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2025 ContexQ. All rights reserved.</span>
+      <div><a href="#">Privacy Policy</a><a href="#">Terms</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script src="usecase.js"></script>
+</body>
+</html>

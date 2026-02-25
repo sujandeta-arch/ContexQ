@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Sectors — ContexQ</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="sectors.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ========== NAVIGATION ========== -->
+<nav class="nav" id="mainNav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo">
+      <span class="logo-mark">CQ</span>
+      <span class="logo-text">ContexQ</span>
+    </a>
+    <ul class="nav__links">
+      <li><a href="index.html">Overview</a></li>
+      <li class="has-dropdown">
+        <a href="sectors.html" class="active">Sectors <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></a>
+        <div class="dropdown">
+          <a href="#banking">Banking &amp; Financial Services</a>
+          <a href="#insurance">Insurance</a>
+          <a href="#telecom">Telecom</a>
+          <a href="#supply-chain">Supply Chain</a>
+          <a href="#government">Government</a>
+        </div>
+      </li>
+      <li class="has-dropdown">
+        <a href="#">Solutions <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></a>
+        <div class="dropdown">
+          <a href="usecase.html">Financial Crime</a>
+          <a href="usecase.html">Customer 360</a>
+          <a href="usecase.html">Supply Chain Risk</a>
+          <a href="usecase.html">KYC &amp; Compliance</a>
+        </div>
+      </li>
+      <li><a href="#">Platform</a></li>
+      <li><a href="#">Resources</a></li>
+    </ul>
+    <div class="nav__cta">
+      <a href="#" class="btn btn--ghost">Sign In</a>
+      <a href="#" class="btn btn--primary">Request Demo</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== PAGE HERO ========== -->
+<section class="page-hero sectors-page-hero">
+  <div class="sectors-hero-bg">
+    <canvas id="sectorsCanvas"></canvas>
+    <div class="sectors-hero-overlay"></div>
+  </div>
+  <div class="container" style="position:relative;z-index:2;">
+    <div class="section-label light animate-in" data-delay="0">OUR SECTORS</div>
+    <h1 class="animate-in" data-delay="100">
+      Our Mission: <span class="gradient-text">Empowering Every Sector</span><br/>with AI Innovation
+    </h1>
+    <p class="animate-in" data-delay="200">
+      ContexQ serves five critical sectors — each with unique data challenges, regulatory landscapes, and decision workflows. Choose your sector to explore tailored use cases.
+    </p>
+  </div>
+</section>
+
+<!-- ========== INTERACTIVE SECTOR HUB ========== -->
+<section class="sector-hub">
+  <div class="container">
+    <div class="sector-hub__intro">
+      <div class="section-label">SELECT YOUR SECTOR</div>
+      <h2 class="section-title">Where Does ContexQ <span class="gradient-text">Fit Your World?</span></h2>
+      <p style="color:var(--gray);max-width:520px;margin:0 auto;">Click any sector to explore the use cases, challenges, and outcomes ContexQ delivers in that domain.</p>
+    </div>
+
+    <!-- The Globe-Inspired Network Hub Visual -->
+    <div class="globe-hub animate-on-scroll">
+      <div class="globe-center">
+        <div class="globe-core">
+          <span class="gc-logo">CQ</span>
+          <span class="gc-label">ContexQ</span>
+        </div>
+        <div class="globe-ring globe-ring--1"></div>
+        <div class="globe-ring globe-ring--2"></div>
+        <div class="globe-ring globe-ring--3"></div>
+        <div class="globe-dot gd-1" data-sector-tile="banking">
+          <div class="gd-pip"></div>
+          <div class="gd-label">Banking</div>
+        </div>
+        <div class="globe-dot gd-2" data-sector-tile="insurance">
+          <div class="gd-pip"></div>
+          <div class="gd-label">Insurance</div>
+        </div>
+        <div class="globe-dot gd-3" data-sector-tile="telecom">
+          <div class="gd-pip"></div>
+          <div class="gd-label">Telecom</div>
+        </div>
+        <div class="globe-dot gd-4" data-sector-tile="supply">
+          <div class="gd-pip"></div>
+          <div class="gd-label">Supply Chain</div>
+        </div>
+        <div class="globe-dot gd-5" data-sector-tile="government">
+          <div class="gd-pip"></div>
+          <div class="gd-label">Government</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sector Tile Grid -->
+    <div class="sector-hub__grid">
+      <div class="sector-tile" data-target="banking" id="tile-banking">
+        <div class="st-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="3" y="11" width="22" height="14" rx="1.5" stroke="#1a56db" stroke-width="1.5"/><path d="M14 3L3 11h22L14 3z" stroke="#1a56db" stroke-width="1.5"/><rect x="10" y="16" width="8" height="9" rx="1" fill="#1a56db" opacity="0.2" stroke="#1a56db" stroke-width="1.5"/></svg>
+        </div>
+        <h3>Banking &amp; Financial Services</h3>
+        <p>AML, Fraud, KYC, Credit Risk</p>
+      </div>
+      <div class="sector-tile" data-target="insurance" id="tile-insurance">
+        <div class="st-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 3L4 8v8c0 6 4.5 10.5 10 11.5C19.5 26.5 24 22 24 16V8L14 3z" stroke="#1a56db" stroke-width="1.5" fill="none"/><path d="M10 14l3 3 5-6" stroke="#1a56db" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Insurance</h3>
+        <p>Claims Fraud, Underwriting, Risk</p>
+      </div>
+      <div class="sector-tile" data-target="telecom" id="tile-telecom">
+        <div class="st-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="3" stroke="#1a56db" stroke-width="1.5"/><path d="M8 14a6 6 0 0112 0M4 14a10 10 0 0120 0" stroke="#1a56db" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Telecom</h3>
+        <p>Subscriber Identity, SIM Fraud</p>
+      </div>
+      <div class="sector-tile" data-target="supply-chain" id="tile-supply">
+        <div class="st-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="3" y="10" width="8" height="8" rx="1.5" stroke="#1a56db" stroke-width="1.5"/><rect x="17" y="10" width="8" height="8" rx="1.5" stroke="#1a56db" stroke-width="1.5"/><path d="M11 14h6" stroke="#1a56db" stroke-width="1.5"/><circle cx="14" cy="5" r="3" stroke="#1a56db" stroke-width="1.5"/><path d="M14 8v2" stroke="#1a56db" stroke-width="1.5"/></svg>
+        </div>
+        <h3>Supply Chain</h3>
+        <p>Supplier Risk, ESG, Procurement</p>
+      </div>
+      <div class="sector-tile" data-target="government" id="tile-government">
+        <div class="st-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="4" y="12" width="20" height="13" rx="1.5" stroke="#1a56db" stroke-width="1.5"/><path d="M14 3L1 12h26L14 3z" stroke="#1a56db" stroke-width="1.5"/><rect x="11" y="18" width="6" height="7" rx="1" stroke="#1a56db" stroke-width="1.5"/></svg>
+        </div>
+        <h3>Government</h3>
+        <p>Citizen Services, Benefits Fraud</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SECTOR DETAIL BLOCKS ========== -->
+
+<!-- BANKING -->
+<section class="sector-detail-block active" id="banking">
+  <div class="container">
+    <div class="sdb__header">
+      <div class="sdb__icon">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="3" y="15" width="30" height="18" rx="2" stroke="#1a56db" stroke-width="2"/><path d="M18 3L3 15h30L18 3z" stroke="#1a56db" stroke-width="2"/><rect x="13" y="21" width="10" height="12" rx="1.5" fill="#1a56db" opacity="0.15" stroke="#1a56db" stroke-width="2"/></svg>
+      </div>
+      <div>
+        <div class="section-label">BANKING &amp; FINANCIAL SERVICES</div>
+        <h2 class="section-title">Turning Transaction Chaos into <span class="gradient-text">Risk Clarity</span></h2>
+      </div>
+    </div>
+    <p class="sdb__desc">The financial services sector generates enormous volumes of transactional data across siloed systems. ContexQ connects customer identities, resolves account relationships, and surfaces hidden risk through dynamic entity graphs — enabling real-time decisions that comply with global AML, KYC, and fraud regulations.</p>
+    <div class="sdb__uc-grid">
+      <a href="usecase.html" class="uc-card">
+        <div class="uc-card__header">
+          <div class="uc-tag">Use Case 01</div>
+          <h3>Financial Crime &amp; AML</h3>
+        </div>
+        <div class="uc-card__body">
+          <div class="uc-pain">
+            <div class="uc-pain__label">The Challenge</div>
+            <p>Money laundering rings operate across multiple customer identities and accounts, invisible to siloed transaction monitoring systems.</p>
+          </div>
+          <div class="uc-pain__arrow">→</div>
+          <div class="uc-solution">
+            <div class="uc-solution__label">ContexQ Solution</div>
+            <p>Entity graph connects accounts, beneficial owners, and transaction flows — detecting ring structures in real time.</p>
+          </div>
+        </div>
+        <div class="uc-card__footer">
+          <span class="uc-outcome">30% fewer false positives</span>
+          <span class="uc-cta">Explore →</span>
+        </div>
+      </a>
+      <a href="usecase.html" class="uc-card">
+        <div class="uc-card__header">
+          <div class="uc-tag">Use Case 02</div>
+          <h3>KYC &amp; Onboarding</h3>
+        </div>
+        <div class="uc-card__body">
+          <div class="uc-pain">
+            <div class="uc-pain__label">The Challenge</div>
+            <p>KYC processes are slow, manual, and miss relationships between customers across products and jurisdictions.</p>
+          </div>
+          <div class="uc-pain__arrow">→</div>
+          <div class="uc-solution">
+            <div class="uc-solution__label">ContexQ Solution</div>
+            <p>Automated golden record creation with dynamic PEP/sanctions screening and full audit trail for regulators.</p>
+          </div>
+        </div>
+        <div class="uc-card__footer">
+          <span class="uc-outcome">60% faster onboarding</span>
+          <span class="uc-cta">Explore →</span>
+        </div>
+      </a>
+      <a href="usecase.html" class="uc-card">
+        <div class="uc-card__header">
+          <div class="uc-tag">Use Case 03</div>
+          <h3>Customer 360°</h3>
+        </div>
+        <div class="uc-card__body">
+          <div class="uc-pain">
+            <div class="uc-pain__label">The Challenge</div>
+            <p>Customer data scattered across retail, private banking, and digital channels creates fragmented and conflicting profiles.</p>
+          </div>
+          <div class="uc-pain__arrow">→</div>
+          <div class="uc-solution">
+            <div class="uc-solution__label">ContexQ Solution</div>
+            <p>Real-time unified customer entity with relationship graph — enabling true personalization and next-best-action decisions.</p>
+          </div>
+        </div>
+        <div class="uc-card__footer">
+          <span class="uc-outcome">2.4x uplift in cross-sell</span>
+          <span class="uc-cta">Explore →</span>
+        </div>
+      </a>
+      <a href="usecase.html" class="uc-card">
+        <div class="uc-card__header">
+          <div class="uc-tag">Use Case 04</div>
+          <h3>Credit Risk &amp; Lending</h3>
+        </div>
+        <div class="uc-card__body">
+          <div class="uc-pain">
+            <div class="uc-pain__label">The Challenge</div>
+            <p>Traditional credit scoring misses related-party risk, beneficial ownership exposure, and early-warning signals of distress.</p>
+          </div>
+          <div class="uc-pain__arrow">→</div>
+          <div class="uc-solution">
+            <div class="uc-solution__label">ContexQ Solution</div>
+            <p>Network-enriched credit models that factor in entity relationships, ownership chains, and counterparty exposure graphs.</p>
+          </div>
+        </div>
+        <div class="uc-card__footer">
+          <span class="uc-outcome">$50M NPL reduction</span>
+          <span class="uc-cta">Explore →</span>
+        </div>
+      </a>
+    </div>
+    <div class="sdb__cta">
+      <a href="usecase.html" class="btn btn--primary btn--lg">Deep Dive: Financial Crime →</a>
+    </div>
+  </div>
+</section>
+
+<!-- INSURANCE -->
+<section class="sector-detail-block" id="insurance">
+  <div class="container">
+    <div class="sdb__header">
+      <div class="sdb__icon">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><path d="M18 3L5 9v10c0 8 5.5 13.5 13 15 7.5-1.5 13-7 13-15V9L18 3z" stroke="#1a56db" stroke-width="2" fill="none"/><path d="M12 18l5 5 7-8" stroke="#1a56db" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div>
+        <div class="section-label">INSURANCE</div>
+        <h2 class="section-title">Detecting Fraud Before <span class="gradient-text">Claims Are Paid</span></h2>
+      </div>
+    </div>
+    <p class="sdb__desc">Insurance fraud costs the global industry $80B+ annually. ContexQ's entity graph connects claimants, brokers, service providers, and related policies — surfacing organized fraud rings that traditional rules-based systems miss entirely.</p>
+    <div class="sdb__uc-grid">
+      <a href="usecase.html" class="uc-card">
+        <div class="uc-card__header">
+          <div class="uc-tag">Use Case 01</div>
+          <h3>Claims Fraud Detection</h3>
+        </div>
+        <div class="uc-card__body">
+          <div class="uc-pain"><div class="uc-pain__label">The Challenge</div><p>Organized fraud rings share addresses, lawyers, and garages — invisible to claim-by-claim analysis.</p></div>
+          <div class="uc-pain__arrow">→</div>
+          <div class="uc-solution"><div class="uc-solution__label">ContexQ Solution</div><p>Network analysis across claimants, providers, and policies detects rings before payment is processed.</p></div>
+        </div>
+        <div class="uc-card__footer"><span class="uc-outcome">$13M fraud prevented</span><span class="uc-cta">Explore →</span></div>
+      </a>
+      <a href="usecase.html" class="uc-card">
+        <div class="uc-card__header">
+          <div class="uc-tag">Use Case 02</div>
+          <h3>Underwriting Risk Scoring</h3>
+        </div>
+        <div class="uc-card__body">
+          <div class="uc-pain"><div class="uc-pain__label">The Challenge</div><p>Underwriting models use thin data without relationship context, missing correlated risks across portfolios.</p></div>
+          <div class="uc-pain__arrow">→</div>
+          <div class="uc-solution"><div class="uc-solution__label">ContexQ Solution</div><p>Contextual AI enriches underwriting with real-time entity graph signals, relationship history, and market data.</p></div>
+        </div>
+        <div class="uc-card__footer"><span class="uc-outcome">18% better loss ratio</span><span class="uc-cta">Explore →</span></div>
+      </a>
+    </div>
+    <div class="sdb__cta">
+      <a href="usecase.html" class="btn btn--primary btn--lg">Explore Insurance Solutions →</a>
+    </div>
+  </div>
+</section>
+
+<!-- TELECOM -->
+<section class="sector-detail-block" id="telecom">
+  <div class="container">
+    <div class="sdb__header">
+      <div class="sdb__icon">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="4" stroke="#1a56db" stroke-width="2"/><path d="M10 18a8 8 0 0116 0M4 18a14 14 0 0128 0" stroke="#1a56db" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div>
+        <div class="section-label">TELECOM</div>
+        <h2 class="section-title">Resolving Subscriber Identity Across <span class="gradient-text">Every Channel</span></h2>
+      </div>
+    </div>
+    <p class="sdb__desc">Telecom operators manage hundreds of millions of subscribers across prepaid, postpaid, and digital channels. ContexQ resolves subscriber identities, detects SIM swap fraud, and builds a network topology view that powers both fraud prevention and CX transformation.</p>
+    <div class="sdb__uc-grid">
+      <a href="usecase.html" class="uc-card">
+        <div class="uc-card__header"><div class="uc-tag">Use Case 01</div><h3>SIM Swap &amp; Account Takeover</h3></div>
+        <div class="uc-card__body">
+          <div class="uc-pain"><div class="uc-pain__label">The Challenge</div><p>Fraudsters port numbers and take over accounts by exploiting gaps between retail, digital, and support channels.</p></div>
+          <div class="uc-pain__arrow">→</div>
+          <div class="uc-solution"><div class="uc-solution__label">ContexQ Solution</div><p>Real-time identity graph detects inconsistent signals across channels, flagging high-risk SIM activity before completion.</p></div>
+        </div>
+        <div class="uc-card__footer"><span class="uc-outcome">85% ATO reduction</span><span class="uc-cta">Explore →</span></div>
+      </a>
+      <a href="usecase.html" class="uc-card">
+        <div class="uc-card__header"><div class="uc-tag">Use Case 02</div><h3>Revenue Assurance</h3></div>
+        <div class="uc-card__body">
+          <div class="uc-pain"><div class="uc-pain__label">The Challenge</div><p>Revenue leakage from billing errors, interconnect fraud, and subscription abuse goes undetected across siloed systems.</p></div>
+          <div class="uc-pain__arrow">→</div>
+          <div class="uc-solution"><div class="uc-solution__label">ContexQ Solution</div><p>End-to-end entity reconciliation across CDRs, billing, and network data — surface leakage and abuse patterns instantly.</p></div>
+        </div>
+        <div class="uc-card__footer"><span class="uc-outcome">3% revenue recovered</span><span class="uc-cta">Explore →</span></div>
+      </a>
+    </div>
+    <div class="sdb__cta">
+      <a href="usecase.html" class="btn btn--primary btn--lg">Explore Telecom Solutions →</a>
+    </div>
+  </div>
+</section>
+
+<!-- SUPPLY CHAIN -->
+<section class="sector-detail-block" id="supply-chain">
+  <div class="container">
+    <div class="sdb__header">
+      <div class="sdb__icon">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="4" y="14" width="10" height="10" rx="2" stroke="#1a56db" stroke-width="2"/><rect x="22" y="14" width="10" height="10" rx="2" stroke="#1a56db" stroke-width="2"/><path d="M14 19h8" stroke="#1a56db" stroke-width="2"/><circle cx="18" cy="6" r="4" stroke="#1a56db" stroke-width="2"/><path d="M18 10v4" stroke="#1a56db" stroke-width="2"/></svg>
+      </div>
+      <div>
+        <div class="section-label">SUPPLY CHAIN</div>
+        <h2 class="section-title">Map Every Supplier. Detect Every <span class="gradient-text">Risk Before It Cascades</span></h2>
+      </div>
+    </div>
+    <p class="sdb__desc">Supply chain disruptions caused $4T in losses in 2022 alone. ContexQ maps your entire supplier ecosystem — Tier 1 to Tier N — detecting concentration risks, sanctions exposure, ESG violations, and early signals of supplier distress before they become operational crises.</p>
+    <div class="sdb__uc-grid">
+      <a href="usecase.html" class="uc-card">
+        <div class="uc-card__header"><div class="uc-tag">Use Case 01</div><h3>Supplier Network Mapping</h3></div>
+        <div class="uc-card__body">
+          <div class="uc-pain"><div class="uc-pain__label">The Challenge</div><p>Tier 2/3 supplier dependencies are completely opaque, creating hidden concentration risks that only surface during crises.</p></div>
+          <div class="uc-pain__arrow">→</div>
+          <div class="uc-solution"><div class="uc-solution__label">ContexQ Solution</div><p>Entity graph maps the full supplier network across all tiers, with real-time risk scoring and early-warning alerts.</p></div>
+        </div>
+        <div class="uc-card__footer"><span class="uc-outcome">100% supplier visibility</span><span class="uc-cta">Explore →</span></div>
+      </a>
+      <a href="usecase.html" class="uc-card">
+        <div class="uc-card__header"><div class="uc-tag">Use Case 02</div><h3>Procurement Fraud</h3></div>
+        <div class="uc-card__body">
+          <div class="uc-pain"><div class="uc-pain__label">The Challenge</div><p>Shell companies, related-party transactions, and invoice fraud go undetected in fragmented procurement systems.</p></div>
+          <div class="uc-pain__arrow">→</div>
+          <div class="uc-solution"><div class="uc-solution__label">ContexQ Solution</div><p>Vendor entity resolution and ownership graph flags related-party relationships and suspicious procurement patterns.</p></div>
+        </div>
+        <div class="uc-card__footer"><span class="uc-outcome">2.8% spend recovered</span><span class="uc-cta">Explore →</span></div>
+      </a>
+    </div>
+    <div class="sdb__cta">
+      <a href="usecase.html" class="btn btn--primary btn--lg">Explore Supply Chain Solutions →</a>
+    </div>
+  </div>
+</section>
+
+<!-- GOVERNMENT -->
+<section class="sector-detail-block" id="government">
+  <div class="container">
+    <div class="sdb__header">
+      <div class="sdb__icon">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="5" y="15" width="26" height="18" rx="2" stroke="#1a56db" stroke-width="2"/><path d="M18 3L2 15h32L18 3z" stroke="#1a56db" stroke-width="2"/><rect x="14" y="22" width="8" height="11" rx="1" stroke="#1a56db" stroke-width="2"/></svg>
+      </div>
+      <div>
+        <div class="section-label">GOVERNMENT</div>
+        <h2 class="section-title">Citizen Intelligence at <span class="gradient-text">National Scale</span></h2>
+      </div>
+    </div>
+    <p class="sdb__desc">Governments manage vast citizen datasets across agencies — tax, benefits, immigration, health — that rarely communicate. ContexQ creates a privacy-compliant contextual layer that enables fraud detection, citizen service improvement, and national security intelligence with full explainability.</p>
+    <div class="sdb__uc-grid">
+      <a href="usecase.html" class="uc-card">
+        <div class="uc-card__header"><div class="uc-tag">Use Case 01</div><h3>Benefits &amp; Tax Fraud</h3></div>
+        <div class="uc-card__body">
+          <div class="uc-pain"><div class="uc-pain__label">The Challenge</div><p>Benefits fraud and tax evasion networks operate across multiple citizen identities and jurisdictions — invisible to agency-by-agency analysis.</p></div>
+          <div class="uc-pain__arrow">→</div>
+          <div class="uc-solution"><div class="uc-solution__label">ContexQ Solution</div><p>Cross-agency entity resolution surfaces fraudulent identity networks while maintaining strict privacy compliance and audit trails.</p></div>
+        </div>
+        <div class="uc-card__footer"><span class="uc-outcome">$240M fraud detected</span><span class="uc-cta">Explore →</span></div>
+      </a>
+      <a href="usecase.html" class="uc-card">
+        <div class="uc-card__header"><div class="uc-tag">Use Case 02</div><h3>Citizen Identity Resolution</h3></div>
+        <div class="uc-card__body">
+          <div class="uc-pain"><div class="uc-pain__label">The Challenge</div><p>Citizens interact with dozens of government services using inconsistent identity data, creating duplicate records and service failures.</p></div>
+          <div class="uc-pain__arrow">→</div>
+          <div class="uc-solution"><div class="uc-solution__label">ContexQ Solution</div><p>Single golden citizen record across all agencies — enabling seamless services while respecting data sovereignty.</p></div>
+        </div>
+        <div class="uc-card__footer"><span class="uc-outcome">40% service efficiency gain</span><span class="uc-cta">Explore →</span></div>
+      </a>
+    </div>
+    <div class="sdb__cta">
+      <a href="usecase.html" class="btn btn--primary btn--lg">Explore Government Solutions →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CTA BAND ========== -->
+<section class="section cta-band">
+  <div class="container">
+    <div class="cta-band__inner">
+      <div class="section-label light">TALK TO AN EXPERT</div>
+      <h2>Not Sure Which Sector Fits?<br/><span class="gradient-text">Let's Talk.</span></h2>
+      <p>Our sector specialists will assess your data challenges and map them to the right ContexQ workflow — with a proof-of-concept in hand.</p>
+      <div class="cta-band__actions">
+        <a href="#" class="btn btn--primary btn--lg">Book a Sector Workshop</a>
+        <a href="#" class="btn btn--ghost btn--lg light">Download Sector Guide</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a href="index.html" class="nav__logo">
+          <span class="logo-mark">CQ</span>
+          <span class="logo-text">ContexQ</span>
+        </a>
+        <p>From Fragmented Data to Explainable Intelligence.</p>
+        <div class="footer__social">
+          <a href="#">Li</a><a href="#">Tw</a><a href="#">Gh</a>
+        </div>
+      </div>
+      <div class="footer__cols">
+        <div class="footer__col">
+          <h5>Platform</h5>
+          <a href="#">Entity Resolution</a>
+          <a href="#">Dynamic Graph</a>
+          <a href="#">Contextual AI</a>
+        </div>
+        <div class="footer__col">
+          <h5>Solutions</h5>
+          <a href="usecase.html">Financial Crime</a>
+          <a href="usecase.html">Customer 360</a>
+          <a href="usecase.html">Supply Chain Risk</a>
+        </div>
+        <div class="footer__col">
+          <h5>Company</h5>
+          <a href="#">About</a>
+          <a href="#">Careers</a>
+          <a href="#">Contact</a>
+        </div>
+        <div class="footer__col">
+          <h5>Resources</h5>
+          <a href="#">Documentation</a>
+          <a href="#">Case Studies</a>
+          <a href="#">Partners</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2025 ContexQ. All rights reserved.</span>
+      <div><a href="#">Privacy Policy</a><a href="#">Terms</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script src="sectors.js"></script>
+</body>
+</html>

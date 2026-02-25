@@ -1,0 +1,412 @@
+/* ============================================
+   CONTEXQ INTERACTIVE HUB
+   ============================================ */
+:root {
+  --bg:        #060e1a;
+  --panel:     rgba(8,18,36,0.92);
+  --card:      #0d1f38;
+  --card-h:    #122848;
+  --blue:      #1a56db;
+  --blue-l:    #3b82f6;
+  --border:    rgba(26,86,219,0.22);
+  --border-h:  rgba(59,130,246,0.55);
+  --t1:        rgba(255,255,255,0.95);
+  --t2:        rgba(255,255,255,0.62);
+  --t3:        rgba(255,255,255,0.35);
+  --nav-h:     54px;
+  --panel-w:   340px;
+  --pane-w:    390px;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg)}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--t1)}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+
+/* ─── BG CANVAS ─── */
+#bgCanvas{
+  position:fixed;inset:0;width:100%;height:100%;
+  z-index:0;pointer-events:none;
+}
+
+/* ─── NAV ─── */
+.hub-nav{
+  position:fixed;top:0;left:0;right:0;height:var(--nav-h);
+  display:flex;align-items:center;padding:0 1.25rem;gap:1rem;
+  background:rgba(4,10,22,0.88);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);z-index:200;
+}
+.hub-logo{display:flex;align-items:center;gap:.45rem;flex-shrink:0}
+.logo-mark{
+  width:30px;height:30px;border-radius:7px;
+  background:linear-gradient(135deg,#1a56db,#3b82f6);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-weight:800;font-size:.75rem;color:#fff;
+}
+.logo-text{font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;color:var(--t1)}
+.hub-nav-center{flex:1;text-align:center}
+.hub-nav-title{font-size:.65rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--blue-l)}
+.hub-nav-right{display:flex;align-items:center;gap:.625rem;flex-shrink:0}
+.btn-ghost-sm{
+  padding:.35rem .8rem;border-radius:6px;border:1px solid var(--border);
+  color:var(--t2);font-size:.78rem;font-weight:500;transition:all .2s;display:inline-block;
+}
+.btn-ghost-sm:hover{border-color:var(--blue-l);color:var(--t1)}
+.btn-primary-sm{
+  padding:.35rem .9rem;border-radius:6px;display:inline-block;
+  background:linear-gradient(135deg,#1a56db,#3b82f6);
+  color:#fff;font-size:.78rem;font-weight:600;transition:all .2s;
+}
+.btn-primary-sm:hover{box-shadow:0 4px 16px rgba(26,86,219,.45);transform:translateY(-1px)}
+
+/* ─── SHELL: single column, globe centred ─── */
+.hub-shell{
+  position:fixed;
+  top:var(--nav-h);left:0;right:0;bottom:0;
+  z-index:10;
+  display:grid;
+  grid-template-columns:1fr;
+  /* NO overflow:hidden — pane must be able to overflow */
+}
+
+/* ─── HUB STAGE (full width) ─── */
+.hub-stage{
+  position:relative;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+
+/* ─── GLOBE WRAP — centered, larger ─── */
+.globe-wrap{
+  position:relative;
+  width:min(74vh,640px);height:min(74vh,640px);
+  display:flex;align-items:center;justify-content:center;
+  will-change:transform;
+  flex-shrink:0;
+}
+
+/* Three.js canvas */
+#globeCanvas{
+  position:absolute;inset:0;width:100%!important;height:100%!important;
+  border-radius:50%;
+}
+
+/* Segment label pills around globe */
+.seg-labels{
+  position:absolute;inset:0;pointer-events:none;
+}
+.seg-label-pill{
+  position:absolute;
+  font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(255,255,255,.75);
+  background:rgba(26,86,219,.22);border:1px solid rgba(59,130,246,.45);
+  padding:.25rem .65rem;border-radius:100px;
+  backdrop-filter:blur(6px);
+  cursor:pointer;pointer-events:all;
+  transition:background .25s,border-color .25s,color .25s,transform .2s;
+  white-space:nowrap;
+}
+.seg-label-pill:hover{
+  background:rgba(26,86,219,.55);border-color:#3b82f6;
+  color:#fff;transform:scale(1.08);
+}
+.seg-label-pill.active{
+  background:#1a56db;border-color:#60a5fa;color:#fff;
+}
+.seg-label-top   {top:5%;left:50%;transform:translateX(-50%)}
+.seg-label-top:hover{transform:translateX(-50%) scale(1.08)}
+.seg-label-top.active{transform:translateX(-50%)}
+.seg-label-right {top:50%;right:3%;transform:translateY(-50%)}
+.seg-label-right:hover{transform:translateY(-50%) scale(1.08)}
+.seg-label-right.active{transform:translateY(-50%)}
+.seg-label-bottom{bottom:5%;left:50%;transform:translateX(-50%)}
+.seg-label-bottom:hover{transform:translateX(-50%) scale(1.08)}
+.seg-label-bottom.active{transform:translateX(-50%)}
+.seg-label-left  {top:50%;left:3%;transform:translateY(-50%)}
+.seg-label-left:hover{transform:translateY(-50%) scale(1.08)}
+.seg-label-left.active{transform:translateY(-50%)}
+
+/* Center text overlay */
+.globe-center-text{
+  position:absolute;
+  text-align:center;pointer-events:none;
+  /* center exactly */
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  width:120px;
+}
+.gct-mission{
+  font-size:.55rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  color:rgba(255,255,255,.45);margin-bottom:.2rem;
+}
+.gct-main{
+  font-family:'Syne',sans-serif;font-size:.95rem;font-weight:800;
+  color:rgba(255,255,255,.95);line-height:1.2;margin-bottom:.2rem;
+}
+.gct-sub{
+  font-size:.52rem;font-weight:500;
+  color:rgba(255,255,255,.4);letter-spacing:.04em;
+}
+
+/* Active sector badge below globe */
+.globe-active-badge{
+  position:absolute;bottom:-2.2rem;left:50%;transform:translateX(-50%);
+  font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--blue-l);opacity:0;white-space:nowrap;
+  transition:opacity .4s;
+  pointer-events:none;
+}
+.globe-active-badge.show{opacity:1}
+
+/* Hint */
+.hub-hint{
+  position:absolute;bottom:1.75rem;right:1.75rem;max-width:200px;
+  text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:.4rem;
+  transition:opacity .35s;pointer-events:none;
+}
+.hub-hint.hidden{opacity:0}
+.hint-arrow{
+  font-size:1.75rem;color:var(--blue-l);
+  animation:hintBounce 1.6s ease-in-out infinite;
+}
+@keyframes hintBounce{0%,100%{transform:translateX(0)}50%{transform:translateX(-7px)}}
+.hub-hint p{font-size:.75rem;color:var(--t3);line-height:1.5}
+
+/* ─── USE CASES PANE
+   Fixed, full height below nav, right edge, z above everything ─── */
+.use-cases-pane{
+  position:fixed;
+  top:var(--nav-h);right:0;bottom:0;
+  width:var(--pane-w);
+  background:rgba(6,14,28,0.96);
+  border-left:1px solid var(--border);
+  backdrop-filter:blur(20px);
+  display:flex;flex-direction:column;
+  z-index:150;
+  /* Start off-screen to the right — GSAP drives it */
+  transform:translateX(100%);
+  /* Do NOT set opacity here — let GSAP own it */
+}
+
+.ucp-header{
+  padding:1rem 1rem .875rem;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:.625rem;flex-shrink:0;
+}
+.ucp-sector-badge{
+  padding:.18rem .55rem;border-radius:4px;
+  font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  background:rgba(26,86,219,.18);color:var(--blue-l);
+  border:1px solid rgba(26,86,219,.3);flex-shrink:0;
+}
+.ucp-header h2{
+  font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700;
+  flex:1;color:var(--t1);
+}
+.ucp-close{
+  width:26px;height:26px;border-radius:6px;
+  background:rgba(255,255,255,.05);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--t2);transition:all .2s;flex-shrink:0;
+}
+.ucp-close:hover{background:rgba(255,60,60,.14);border-color:rgba(255,60,60,.35);color:#f87171}
+
+.ucp-belief{
+  padding:.875rem 1rem;border-bottom:1px solid var(--border);
+  font-size:.78rem;color:var(--t2);line-height:1.65;flex-shrink:0;
+  background:rgba(26,86,219,.04);
+}
+.ucp-belief strong{
+  display:block;font-size:.62rem;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--blue-l);margin-bottom:.35rem;
+}
+
+.ucp-uc-list{
+  flex:1;overflow-y:auto;padding:.625rem;
+  display:flex;flex-direction:column;gap:.4rem;
+}
+.ucp-uc-list::-webkit-scrollbar{width:3px}
+.ucp-uc-list::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+
+/* ─── UC accordion items ─── */
+.uc-item{
+  background:var(--card);border:1px solid var(--border);border-radius:8px;
+  overflow:hidden;transition:border-color .2s;
+}
+.uc-item:hover{border-color:var(--border-h)}
+.uc-item-trigger{
+  width:100%;padding:.8rem .875rem;
+  display:flex;align-items:flex-start;gap:.625rem;text-align:left;
+  background:none;border:none;cursor:pointer;
+}
+.uc-item-num{
+  font-size:.6rem;font-weight:700;color:var(--blue-l);
+  background:rgba(26,86,219,.15);border:1px solid rgba(26,86,219,.28);
+  padding:.12rem .38rem;border-radius:4px;letter-spacing:.04em;
+  flex-shrink:0;margin-top:1px;
+}
+.uc-item-main{flex:1}
+.uc-item-title{font-size:.83rem;font-weight:700;color:var(--t1);margin-bottom:.18rem;line-height:1.3}
+.uc-item-hook{font-size:.72rem;color:var(--t3);line-height:1.45}
+.uc-item-chevron{color:var(--t3);transition:transform .3s;flex-shrink:0;margin-top:2px}
+.uc-item.expanded .uc-item-chevron{transform:rotate(180deg)}
+
+.uc-item-body{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.uc-item.expanded .uc-item-body{max-height:620px}
+.uc-item-body-inner{
+  padding:0 .875rem .875rem;
+  display:flex;flex-direction:column;gap:.5rem;
+}
+.uc-row{border-radius:6px;padding:.55rem .7rem}
+.uc-row.challenge{background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.15)}
+.uc-row.solution {background:rgba(26,86,219,.08);border:1px solid rgba(26,86,219,.2)}
+.uc-row.wantless {background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.15)}
+.uc-row.wantmore {background:rgba(16,185,129,.07);border:1px solid rgba(16,185,129,.15)}
+.uc-row-label{
+  font-size:.6rem;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;margin-bottom:.28rem;
+}
+.uc-row.challenge .uc-row-label{color:#f87171}
+.uc-row.solution  .uc-row-label{color:var(--blue-l)}
+.uc-row.wantless  .uc-row-label{color:#fbbf24}
+.uc-row.wantmore  .uc-row-label{color:#34d399}
+.uc-row p{font-size:.74rem;color:var(--t2);line-height:1.6}
+.uc-item-link{
+  display:inline-flex;align-items:center;gap:.25rem;
+  font-size:.72rem;font-weight:600;color:var(--blue-l);
+  padding:.25rem 0;margin-top:.2rem;
+}
+.uc-item-link:hover{text-decoration:underline}
+
+.ucp-footer{
+  padding:.875rem 1rem;border-top:1px solid var(--border);
+  display:flex;justify-content:center;flex-shrink:0;
+}
+.ucp-cta-btn{width:100%;text-align:center;padding:.55rem 1rem;font-size:.83rem}
+
+/* ─── GLOBE INFO PANE (Purpose / Team / Use Cases overview) ─── */
+.globe-info-pane{
+  position:fixed;
+  top:var(--nav-h);right:0;bottom:0;
+  width:var(--pane-w);
+  background:rgba(6,14,28,0.97);
+  border-left:1px solid var(--border);
+  backdrop-filter:blur(22px);
+  display:flex;flex-direction:column;
+  z-index:140; /* below use-cases-pane (150) */
+  transform:translateX(100%);
+  /* GSAP drives transform */
+}
+.gip-header{
+  padding:1rem 1rem .875rem;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:.625rem;flex-shrink:0;
+}
+.gip-badge{
+  padding:.18rem .55rem;border-radius:4px;
+  font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  background:rgba(26,86,219,.18);color:var(--blue-l);
+  border:1px solid rgba(26,86,219,.3);flex-shrink:0;
+}
+.gip-header h2{
+  font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700;
+  flex:1;color:var(--t1);
+}
+.gip-close{
+  width:26px;height:26px;border-radius:6px;
+  background:rgba(255,255,255,.05);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--t2);transition:all .2s;flex-shrink:0;cursor:pointer;
+}
+.gip-close:hover{background:rgba(255,60,60,.14);border-color:rgba(255,60,60,.35);color:#f87171}
+.gip-body{
+  flex:1;overflow-y:auto;padding:.75rem 1rem;
+  display:flex;flex-direction:column;gap:.75rem;
+}
+.gip-body::-webkit-scrollbar{width:3px}
+.gip-body::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+
+/* Purpose block */
+.gip-section-label{
+  font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--blue-l);margin-bottom:.3rem;
+}
+.gip-section-text{
+  font-size:.8rem;color:var(--t2);line-height:1.7;
+}
+.gip-highlight-box{
+  background:rgba(26,86,219,.08);border:1px solid rgba(26,86,219,.2);
+  border-radius:8px;padding:.75rem .875rem;
+}
+.gip-highlight-box p{
+  font-size:.78rem;color:var(--t2);line-height:1.65;
+}
+.gip-highlight-box strong{
+  display:block;font-size:.62rem;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--blue-l);margin-bottom:.3rem;
+}
+
+/* Team card */
+.gip-team-grid{
+  display:flex;flex-direction:column;gap:.5rem;
+}
+.gip-team-card{
+  display:flex;align-items:flex-start;gap:.625rem;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:8px;padding:.625rem .75rem;
+  transition:border-color .2s;
+}
+.gip-team-card:hover{border-color:var(--border-h)}
+.gip-team-avatar{
+  width:32px;height:32px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,#1a56db,#3b82f6);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.72rem;font-weight:800;color:#fff;font-family:'Syne',sans-serif;
+}
+.gip-team-info{flex:1;min-width:0}
+.gip-team-name{font-size:.8rem;font-weight:700;color:var(--t1);line-height:1.2}
+.gip-team-role{font-size:.68rem;color:var(--blue-l);font-weight:500;margin-bottom:.18rem}
+.gip-team-prev{font-size:.64rem;color:var(--t3);line-height:1.4}
+
+/* Use Cases summary cards */
+.gip-uc-grid{
+  display:flex;flex-direction:column;gap:.4rem;
+}
+.gip-uc-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:7px;padding:.55rem .75rem;
+  cursor:pointer;transition:border-color .2s,background .2s;
+}
+.gip-uc-card:hover{border-color:var(--blue-l);background:var(--card-h)}
+.gip-uc-sector{
+  font-size:.58rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--blue-l);margin-bottom:.2rem;
+}
+.gip-uc-title{font-size:.78rem;font-weight:700;color:var(--t1);margin-bottom:.12rem}
+.gip-uc-hook{font-size:.68rem;color:var(--t3);line-height:1.4}
+
+/* Back button inside sector detail */
+.gip-back-btn{
+  display:inline-flex;align-items:center;gap:.3rem;
+  font-size:.72rem;font-weight:600;color:var(--blue-l);
+  background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.25);
+  padding:.28rem .65rem;border-radius:5px;
+  cursor:pointer;margin-bottom:.625rem;transition:all .2s;
+}
+.gip-back-btn:hover{background:rgba(59,130,246,.2);border-color:var(--blue-l)}
+
+/* Belief block inside sector detail */
+.gip-belief{
+  font-size:.78rem;color:var(--t2);line-height:1.65;
+  background:rgba(26,86,219,.05);border:1px solid rgba(26,86,219,.15);
+  border-radius:7px;padding:.65rem .8rem;margin-bottom:.625rem;
+}
+.gip-belief strong{
+  display:block;font-size:.6rem;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--blue-l);margin-bottom:.28rem;
+}
+
+/* Use-case list inside info pane (reuse uc-item styles) */
+.gip-uc-list{
+  display:flex;flex-direction:column;gap:.4rem;
+}

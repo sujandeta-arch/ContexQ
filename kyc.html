@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KYC &amp; Compliance — ContexQ</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="usecase.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Syne:wght@400;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<nav class="nav" id="mainNav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo">
+      <span class="logo-mark">CQ</span>
+      <span class="logo-text">ContexQ</span>
+    </a>
+    <ul class="nav__links">
+      <li><a href="index.html">Overview</a></li>
+      <li class="has-dropdown">
+        <a href="sectors-hub.html">Sectors <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></a>
+        <div class="dropdown">
+          <a href="sectors-hub.html" style="font-weight:700;color:#1a56db;">&#11042; Interactive Sectors Hub</a>
+          <a href="sectors.html#banking">Banking &amp; Financial Services</a>
+          <a href="sectors.html#insurance">Insurance</a>
+          <a href="sectors.html#telecom">Telecom</a>
+          <a href="sectors.html#supply-chain">Supply Chain</a>
+          <a href="sectors.html#government">Government</a>
+        </div>
+      </li>
+      <li class="has-dropdown">
+        <a href="#" class="active">Solutions <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></a>
+        <div class="dropdown">
+          <a href="usecase.html">Financial Crime</a>
+          <a href="customer360.html">Customer 360</a>
+          <a href="supplychain.html">Supply Chain Risk</a>
+          <a href="kyc.html" class="active">KYC &amp; Compliance</a>
+        </div>
+      </li>
+      <li><a href="#">Platform</a></li>
+      <li><a href="#">Resources</a></li>
+    </ul>
+    <div class="nav__cta">
+      <a href="#" class="btn btn--ghost">Sign In</a>
+      <a href="#" class="btn btn--primary">Request Demo</a>
+    </div>
+  </div>
+</nav>
+
+<section class="uc-hero">
+  <div class="container">
+    <div class="uc-hero__content">
+      <div class="breadcrumb animate-in" data-delay="0">
+        <a href="sectors-hub.html">All Sectors</a>
+        <span>/</span>
+        <span>KYC &amp; Compliance</span>
+      </div>
+      <div class="section-label light animate-in" data-delay="50">USE CASE</div>
+      <h1 class="animate-in" data-delay="100">
+        Automate KYC Without <span class="gradient-text">Sacrificing Accuracy</span>
+      </h1>
+      <p class="animate-in" data-delay="200">
+        KYC is slow, expensive, and misses the connections that matter. ContexQ resolves customer identities, screens PEPs and sanctions at network depth, and delivers compliance decisions with a full, audit-ready reasoning chain.
+      </p>
+      <div class="uc-hero__actions animate-in" data-delay="300">
+        <a href="#" class="btn btn--primary btn--lg">Request a Demo</a>
+        <a href="#" class="btn btn--ghost btn--lg light">Download Solution Brief</a>
+      </div>
+      <div class="uc-hero__stats animate-in" data-delay="400">
+        <div class="uh-stat"><div class="uh-stat-val">80%</div><div class="uh-stat-label">Faster Onboarding</div></div>
+        <div class="uh-stat"><div class="uh-stat-val">60%</div><div class="uh-stat-label">Cost Reduction</div></div>
+        <div class="uh-stat"><div class="uh-stat-val">100%</div><div class="uh-stat-label">Audit-Ready Decisions</div></div>
+      </div>
+    </div>
+    <div class="uc-hero__visual animate-in" data-delay="200">
+      <div class="uc-graph-demo">
+        <div class="ugd-title">KYC Entity Resolution &amp; PEP Screening</div>
+        <canvas id="fraudGraph"></canvas>
+        <div class="ugd-legend">
+          <span class="legend-dot suspicious"></span>PEP / Sanctions Hit
+          <span class="legend-dot normal"></span>Clean Entity
+          <span class="legend-dot flagged"></span>Adverse Media Flag
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--white belief">
+  <div class="container">
+    <div class="belief__inner">
+      <div class="belief__content">
+        <div class="section-label">OUR BELIEF</div>
+        <h2 class="section-title">What We Believe About <span class="gradient-text">KYC &amp; Compliance</span></h2>
+        <div class="belief-points">
+          <div class="belief-point animate-on-scroll">
+            <div class="bp-number">01</div>
+            <div>
+              <h4>KYC is a relationship problem, not a document problem</h4>
+              <p>Most KYC programs focus on collecting documents. The real risk is in the beneficial ownership structure, the PEP connections, and the network of related entities — none of which appear on a passport.</p>
+            </div>
+          </div>
+          <div class="belief-point animate-on-scroll">
+            <div class="bp-number">02</div>
+            <div>
+              <h4>Automation must not mean black-box compliance</h4>
+              <p>Regulators are not impressed by fast. They are impressed by accurate, documented, and explainable. Every ContexQ KYC decision comes with a full reasoning chain — who matched, why, and what data supported the conclusion.</p>
+            </div>
+          </div>
+          <div class="belief-point animate-on-scroll">
+            <div class="bp-number">03</div>
+            <div>
+              <h4>Ongoing monitoring beats point-in-time onboarding</h4>
+              <p>A customer who was clean at onboarding may become a PEP six months later. ContexQ provides continuous monitoring — alerting compliance teams the moment a customer's risk profile changes, not at the next annual review.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="belief__visual animate-on-scroll">
+        <div class="b-visual-card">
+          <div class="bvc-header">ContexQ Finds What Name Screening Misses</div>
+          <div class="bvc-comparison">
+            <div class="bvc-col">
+              <div class="bvc-col-title red">Name-Only Screening</div>
+              <div class="bvc-item bvc-miss">John Brown — No match</div>
+              <div class="bvc-item bvc-miss">Shell Co Ltd — No match</div>
+              <div class="bvc-item bvc-miss">Holding Group A — No match</div>
+              <div class="bvc-item bvc-miss">Family Trust — No match</div>
+              <div class="bvc-note red">PEP exposure missed at 3 hops</div>
+            </div>
+            <div class="bvc-arrow-col">&#8594;</div>
+            <div class="bvc-col">
+              <div class="bvc-col-title blue">ContexQ Graph Screening</div>
+              <div class="bvc-item bvc-detect">Beneficial owner: PEP</div>
+              <div class="bvc-item bvc-detect">Sanctions: 2nd hop match</div>
+              <div class="bvc-item bvc-detect">Adverse media linked</div>
+              <div class="bvc-item bvc-detect">Full evidence trail</div>
+              <div class="bvc-note blue">Risk escalated — audit-ready</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--light challenges">
+  <div class="container">
+    <div class="section-label" style="text-align:center">GLOBAL CHALLENGES WE'VE HEARD</div>
+    <h2 class="section-title" style="text-align:center">What Compliance Officers Are Telling Us</h2>
+    <p class="section-sub">Direct pain points from CCOs, KYC heads, and compliance technology teams at global financial institutions.</p>
+    <div class="challenge-grid">
+      <div class="challenge-card animate-on-scroll">
+        <div class="cc-quote">"</div>
+        <p>Our KYC onboarding takes 28 days for corporate clients. We're losing business to fintechs that do it in 48 hours. But we can't cut corners on compliance.</p>
+        <div class="cc-source">Head of KYC Operations, Global Bank</div>
+      </div>
+      <div class="challenge-card animate-on-scroll">
+        <div class="cc-quote">"</div>
+        <p>We had a PEP slip through our screening because the connection was three hops through corporate ownership. Our current tools don't traverse ownership chains.</p>
+        <div class="cc-source">Chief Compliance Officer, Investment Bank</div>
+      </div>
+      <div class="challenge-card animate-on-scroll">
+        <div class="cc-quote">"</div>
+        <p>Annual KYC reviews are worthless. A customer can become politically exposed between review cycles. We need continuous monitoring, not a once-a-year checkbox.</p>
+        <div class="cc-source">Head of Financial Crime Compliance, Tier-1 Bank</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--white pain-solution">
+  <div class="container">
+    <div class="pain-solution__header">
+      <div class="section-label">HOW CONTEXQ SOLVES IT</div>
+      <h2 class="section-title">From Pain Point <span class="gradient-text">to Resolution</span></h2>
+      <p class="section-sub">Click each challenge to see exactly how ContexQ addresses it.</p>
+    </div>
+    <div class="accordion-grid">
+      <div class="accordion-item">
+        <button class="accordion-trigger">
+          <span>Challenge 1: Slow, Manual Corporate KYC</span>
+          <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <div class="ab-grid">
+              <div class="ab-col problem"><h5>The Problem</h5><p>Corporate KYC requires manual research across corporate registries, beneficial owner databases, sanctions lists, and adverse media. Even with tools, it takes days or weeks per entity.</p></div>
+              <div class="ab-col solution"><h5>ContexQ Solution</h5><p>Automated entity resolution and graph enrichment pre-populates the KYC file with ownership structure, beneficial owners, PEP connections, and sanctions matches — reducing analyst effort by 80% and cutting onboarding time from weeks to hours.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger">
+          <span>Challenge 2: PEP and Sanctions Hidden Behind Ownership Chains</span>
+          <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <div class="ab-grid">
+              <div class="ab-col problem"><h5>The Problem</h5><p>PEPs and sanctioned entities structure their ownership to avoid name matching. A 3-hop beneficial ownership chain can completely obscure the connection from conventional screening.</p></div>
+              <div class="ab-col solution"><h5>ContexQ Solution</h5><p>Graph traversal screens every entity in the ownership chain — not just the direct counterparty. PEP connections, sanctions matches, and adverse media links at any depth are surfaced with the full evidence trail required for regulatory justification.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger">
+          <span>Challenge 3: Point-in-Time Reviews That Miss Real-Time Risk</span>
+          <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <div class="ab-grid">
+              <div class="ab-col problem"><h5>The Problem</h5><p>Annual or periodic KYC reviews are a compliance theatre. A customer can be appointed to a government position, added to a sanctions list, or linked to adverse media the day after their last review.</p></div>
+              <div class="ab-col solution"><h5>ContexQ Solution</h5><p>Continuous entity monitoring watches every customer entity for changes to sanctions lists, PEP databases, corporate registries, and adverse media sources. Alerts are triggered the moment risk changes — not at the next review cycle.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger">
+          <span>Challenge 4: Audit Trail Gaps in Automated Decisions</span>
+          <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <div class="ab-grid">
+              <div class="ab-col problem"><h5>The Problem</h5><p>Automated KYC tools produce pass/fail outputs without evidence. When regulators ask why a customer was onboarded or why a PEP was cleared, there is no documented reasoning to produce.</p></div>
+              <div class="ab-col solution"><h5>ContexQ Solution</h5><p>Every ContexQ KYC decision includes a complete evidence pack: which data sources were used, which entities were screened, what matches were found or cleared, and what logic was applied. Fully audit-ready and exportable for regulatory submission.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--light cx-expectations">
+  <div class="container">
+    <div class="section-label" style="text-align:center">CUSTOMER EXPECTATIONS</div>
+    <h2 class="section-title" style="text-align:center">What Compliance Teams Actually Want <span class="gradient-text">to See</span></h2>
+    <div class="cx-grid">
+      <div class="cx-card animate-on-scroll">
+        <div class="cx-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#EFF6FF"/><path d="M8 16l5 5 9-10" stroke="#1a56db" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <h4>Fast onboarding without compliance risk</h4>
+        <p>Compliance teams want to onboard customers quickly without sacrificing the depth of screening that regulators require. Automation must be as accurate as — or better than — manual review.</p>
+        <div class="cx-metric"><span class="cx-metric-val">80%</span><span class="cx-metric-label">faster onboarding time</span></div>
+      </div>
+      <div class="cx-card animate-on-scroll">
+        <div class="cx-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#EFF6FF"/><circle cx="16" cy="10" r="4" stroke="#1a56db" stroke-width="1.5"/><path d="M8 26c0-4.418 3.582-8 8-8s8 3.582 8 8" stroke="#1a56db" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <h4>Ownership depth, not surface screening</h4>
+        <p>CCOs want screening that follows ownership chains through multiple hops — finding the beneficial owner behind the beneficial owner — with complete evidence at every step.</p>
+        <div class="cx-metric"><span class="cx-metric-val">5+</span><span class="cx-metric-label">ownership hops screened</span></div>
+      </div>
+      <div class="cx-card animate-on-scroll">
+        <div class="cx-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#EFF6FF"/><rect x="8" y="8" width="16" height="16" rx="2" stroke="#1a56db" stroke-width="1.5"/><path d="M12 12h8M12 16h6M12 20h4" stroke="#1a56db" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <h4>Audit-ready evidence, every time</h4>
+        <p>Every KYC decision needs a documented evidence pack that can be produced for a regulator on demand. No gaps, no inference — just complete, traceable reasoning.</p>
+        <div class="cx-metric"><span class="cx-metric-val">100%</span><span class="cx-metric-label">decisions documented</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section metrics">
+  <div class="container">
+    <div class="section-label light" style="text-align:center">CUSTOMER OUTCOMES</div>
+    <h2 class="section-title light" style="text-align:center">What Banks Achieve with ContexQ KYC</h2>
+    <div class="metrics-grid" style="margin-top:3rem;">
+      <div class="metric animate-on-scroll"><div class="metric-value" data-target="80">0</div><div class="metric-suffix">%</div><div class="metric-label">Faster KYC Onboarding</div></div>
+      <div class="metric animate-on-scroll"><div class="metric-value" data-target="60">0</div><div class="metric-suffix">%</div><div class="metric-label">Compliance Cost Reduction</div></div>
+      <div class="metric animate-on-scroll"><div class="metric-value" data-target="5">0</div><div class="metric-suffix">+</div><div class="metric-label">Ownership Hops Screened</div></div>
+      <div class="metric animate-on-scroll"><div class="metric-value" data-target="100">0</div><div class="metric-suffix">%</div><div class="metric-label">Audit-Ready Decisions</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section cta-band">
+  <div class="container">
+    <div class="cta-band__inner">
+      <div class="section-label light">SEE IT IN ACTION</div>
+      <h2>See ContexQ Screen a Corporate<br/><span class="gradient-text">Entity in Real Time</span></h2>
+      <p>In a 30-minute demo, we'll run a live corporate KYC screening through ContexQ — traversing ownership chains, screening PEPs and sanctions, and producing a complete evidence pack.</p>
+      <div class="cta-band__actions">
+        <a href="#" class="btn btn--primary btn--lg">Book a Demo</a>
+        <a href="#" class="btn btn--ghost btn--lg light">Download Solution Brief</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a href="index.html" class="nav__logo"><span class="logo-mark">CQ</span><span class="logo-text">ContexQ</span></a>
+        <p>From Fragmented Data to Explainable Intelligence.</p>
+        <div class="footer__social"><a href="#">Li</a><a href="#">Tw</a><a href="#">Gh</a></div>
+      </div>
+      <div class="footer__cols">
+        <div class="footer__col"><h5>Platform</h5><a href="#">Entity Resolution</a><a href="#">Dynamic Graph</a><a href="#">Contextual AI</a></div>
+        <div class="footer__col"><h5>Solutions</h5><a href="usecase.html">Financial Crime</a><a href="customer360.html">Customer 360</a><a href="supplychain.html">Supply Chain Risk</a><a href="kyc.html">KYC &amp; Compliance</a></div>
+        <div class="footer__col"><h5>Company</h5><a href="#">About</a><a href="#">Careers</a><a href="#">Contact</a></div>
+        <div class="footer__col"><h5>Resources</h5><a href="#">Documentation</a><a href="#">Case Studies</a><a href="#">Partners</a></div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; 2025 ContexQ. All rights reserved.</span>
+      <div><a href="#">Privacy Policy</a><a href="#">Terms</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script src="usecase.js"></script>
+</body>
+</html>

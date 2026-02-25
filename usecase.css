@@ -1,0 +1,88 @@
+/* ============================================
+   USE CASE PAGE — ADDITIONAL STYLES
+   ============================================ */
+
+/* Hero */
+.uc-hero { padding: calc(var(--nav-height) + 5rem) 0 5rem; background: var(--black); position: relative; overflow: hidden; }
+.uc-hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 25% 50%, rgba(26,86,219,0.22) 0%, transparent 55%); }
+.uc-hero .container { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+.uc-hero__content h1 { color: white; font-family: 'Space Grotesk', 'Syne', sans-serif; font-size: clamp(1.7rem, 3vw, 2.6rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 1rem; }
+.uc-hero__content p { color: rgba(255,255,255,0.65); font-size: 1rem; line-height: 1.75; margin-bottom: 2rem; }
+.uc-hero__actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+.breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: rgba(255,255,255,0.4); margin-bottom: 0.75rem; }
+.breadcrumb a { color: rgba(255,255,255,0.5); transition: color 0.2s; }
+.breadcrumb a:hover { color: white; }
+.breadcrumb span { color: rgba(255,255,255,0.4); }
+
+.uc-hero__stats { display: flex; gap: 2rem; }
+.uh-stat {}
+.uh-stat-val { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: var(--blue-light); line-height: 1; }
+.uh-stat-label { font-size: 0.75rem; color: rgba(255,255,255,0.5); margin-top: 0.2rem; }
+
+/* Fraud Graph Visual */
+.uc-hero__visual { position: relative; }
+.uc-graph-demo { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius-lg); padding: 1.5rem; }
+.ugd-title { color: rgba(255,255,255,0.7); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1rem; }
+#fraudGraph { width: 100%; height: 280px; border-radius: 8px; background: rgba(15,23,42,0.6); }
+.ugd-legend { display: flex; gap: 1.25rem; margin-top: 1rem; font-size: 0.75rem; color: rgba(255,255,255,0.5); flex-wrap: wrap; }
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 4px; }
+.legend-dot.suspicious { background: #ef4444; box-shadow: 0 0 6px #ef4444; }
+.legend-dot.normal { background: var(--blue-light); }
+.legend-dot.flagged { background: #f59e0b; }
+
+/* Belief section */
+.belief { }
+.belief__inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+.belief-points { display: flex; flex-direction: column; gap: 2rem; margin-top: 2rem; }
+.belief-point { display: flex; gap: 1.25rem; align-items: flex-start; }
+.bp-number { font-family: 'Syne', sans-serif; font-size: 2.5rem; font-weight: 800; color: var(--blue-pale); line-height: 1; flex-shrink: 0; width: 48px; }
+.belief-point h4 { font-size: 1rem; font-weight: 700; color: var(--black); margin-bottom: 0.4rem; }
+.belief-point p { font-size: 0.875rem; color: var(--gray); line-height: 1.7; }
+
+/* Belief visual */
+.b-visual-card { background: white; border: 1px solid #e2e8f0; border-radius: var(--radius-lg); padding: 1.75rem; box-shadow: var(--shadow); margin-top: 4rem; }
+.bvc-header { font-weight: 700; font-size: 0.95rem; color: var(--black); margin-bottom: 1.5rem; padding-bottom: 0.75rem; border-bottom: 1px solid #e2e8f0; }
+.bvc-comparison { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.75rem; align-items: start; }
+.bvc-col-title { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.75rem; }
+.bvc-col-title.red { color: #dc2626; }
+.bvc-col-title.blue { color: var(--blue-primary); }
+.bvc-item { font-size: 0.75rem; padding: 0.35rem 0.6rem; border-radius: 6px; margin-bottom: 0.35rem; }
+.bvc-miss { background: #fff5f5; color: #dc2626; }
+.bvc-detect { background: #eff6ff; color: var(--blue-primary); font-weight: 600; }
+.bvc-note { font-size: 0.7rem; margin-top: 0.5rem; padding: 0.4rem 0.6rem; border-radius: 6px; font-weight: 600; }
+.bvc-note.red { background: #fee2e2; color: #dc2626; }
+.bvc-note.blue { background: #dbeafe; color: var(--blue-primary); }
+.bvc-arrow-col { font-size: 1.5rem; color: var(--blue-primary); padding-top: 1.5rem; }
+
+/* Challenge cards */
+.challenge-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.challenge-card { background: white; border-radius: var(--radius-lg); padding: 2rem; border: 1px solid #e2e8f0; position: relative; transition: all 0.3s; }
+.challenge-card:hover { border-color: var(--blue-primary); box-shadow: var(--shadow); }
+.cc-quote { font-family: 'Syne', sans-serif; font-size: 3rem; color: var(--blue-pale); line-height: 1; margin-bottom: 0.5rem; color: var(--blue-primary); opacity: 0.3; }
+.challenge-card p { font-size: 0.9rem; color: var(--dark-2); line-height: 1.7; margin-bottom: 1.25rem; font-style: italic; }
+.cc-source { font-size: 0.75rem; font-weight: 600; color: var(--gray); }
+
+/* CX expectations */
+.cx-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+.cx-card { background: white; border: 1px solid #e2e8f0; border-radius: var(--radius-lg); padding: 2rem; transition: all 0.3s; }
+.cx-card:hover { border-color: var(--blue-primary); box-shadow: var(--shadow); transform: translateY(-4px); }
+.cx-icon { margin-bottom: 1rem; }
+.cx-card h4 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--black); }
+.cx-card p { font-size: 0.875rem; color: var(--gray); line-height: 1.7; margin-bottom: 1.5rem; }
+.cx-metric { display: flex; align-items: baseline; gap: 0.5rem; }
+.cx-metric-val { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: var(--blue-primary); }
+.cx-metric-label { font-size: 0.8rem; color: var(--gray); }
+
+@media (max-width: 1024px) {
+  .uc-hero .container { grid-template-columns: 1fr; }
+  .uc-hero__visual { display: none; }
+  .belief__inner { grid-template-columns: 1fr; }
+  .b-visual-card { margin-top: 0; }
+  .challenge-grid, .cx-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .challenge-grid, .cx-grid { grid-template-columns: 1fr; }
+  .uc-hero__stats { flex-wrap: wrap; gap: 1rem; }
+  .bvc-comparison { grid-template-columns: 1fr; }
+  .bvc-arrow-col { display: none; }
+}

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Financial Crime — ContexQ</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="usecase.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Syne:wght@400;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ========== NAVIGATION ========== -->
+<nav class="nav" id="mainNav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo">
+      <span class="logo-mark">CQ</span>
+      <span class="logo-text">ContexQ</span>
+    </a>
+    <ul class="nav__links">
+      <li><a href="index.html">Overview</a></li>
+      <li class="has-dropdown">
+        <a href="sectors.html">Sectors <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></a>
+        <div class="dropdown">
+          <a href="sectors.html#banking">Banking &amp; Financial Services</a>
+          <a href="sectors.html#insurance">Insurance</a>
+          <a href="sectors.html#telecom">Telecom</a>
+          <a href="sectors.html#supply-chain">Supply Chain</a>
+          <a href="sectors.html#government">Government</a>
+        </div>
+      </li>
+      <li class="has-dropdown">
+        <a href="#" class="active">Solutions <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></a>
+        <div class="dropdown">
+          <a href="usecase.html" class="active">Financial Crime</a>
+          <a href="customer360.html">Customer 360</a>
+          <a href="supplychain.html">Supply Chain Risk</a>
+          <a href="kyc.html">KYC &amp; Compliance</a>
+        </div>
+      </li>
+      <li><a href="#">Platform</a></li>
+      <li><a href="#">Resources</a></li>
+    </ul>
+    <div class="nav__cta">
+      <a href="#" class="btn btn--ghost">Sign In</a>
+      <a href="#" class="btn btn--primary">Request Demo</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== USE CASE HERO ========== -->
+<section class="uc-hero">
+  <div class="container">
+    <div class="uc-hero__content">
+      <div class="breadcrumb animate-in" data-delay="0">
+        <a href="sectors.html#banking">Banking &amp; Financial Services</a>
+        <span>/</span>
+        <span>Financial Crime</span>
+      </div>
+      <div class="section-label light animate-in" data-delay="50">USE CASE</div>
+      <h1 class="animate-in" data-delay="100">
+        Stop Financial Crime <span class="gradient-text">at the Network Level</span>
+      </h1>
+      <p class="animate-in" data-delay="200">
+        Money laundering, fraud rings, and sanctions violations don't operate at the transaction level — they operate across networks of connected entities. ContexQ's dynamic graph sees what rules-based systems miss.
+      </p>
+      <div class="uc-hero__actions animate-in" data-delay="300">
+        <a href="#" class="btn btn--primary btn--lg">Request a Demo</a>
+        <a href="#" class="btn btn--ghost btn--lg light">Download Solution Brief</a>
+      </div>
+      <div class="uc-hero__stats animate-in" data-delay="400">
+        <div class="uh-stat"><div class="uh-stat-val">30%</div><div class="uh-stat-label">Fewer False Positives</div></div>
+        <div class="uh-stat"><div class="uh-stat-val">10x</div><div class="uh-stat-label">Faster Investigation</div></div>
+        <div class="uh-stat"><div class="uh-stat-val">$50M+</div><div class="uh-stat-label">Fraud Prevented</div></div>
+      </div>
+    </div>
+    <div class="uc-hero__visual animate-in" data-delay="200">
+      <div class="uc-graph-demo">
+        <div class="ugd-title">Financial Crime Network</div>
+        <canvas id="fraudGraph"></canvas>
+        <div class="ugd-legend">
+          <span class="legend-dot suspicious"></span>Suspicious Entity
+          <span class="legend-dot normal"></span>Clean Entity
+          <span class="legend-dot flagged"></span>Flagged Transaction
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== WHAT WE BELIEVE ========== -->
+<section class="section section--white belief">
+  <div class="container">
+    <div class="belief__inner">
+      <div class="belief__content">
+        <div class="section-label">OUR BELIEF</div>
+        <h2 class="section-title">What We Believe About <span class="gradient-text">Financial Crime</span></h2>
+        <div class="belief-points">
+          <div class="belief-point animate-on-scroll">
+            <div class="bp-number">01</div>
+            <div>
+              <h4>Crime is network-based, not transaction-based</h4>
+              <p>Financial criminals exploit the gap between your siloed monitoring systems. The crime is in the connections — beneficial owners, shell companies, shared addresses, layered transactions.</p>
+            </div>
+          </div>
+          <div class="belief-point animate-on-scroll">
+            <div class="bp-number">02</div>
+            <div>
+              <h4>Explainability is not optional</h4>
+              <p>Regulators don't accept black-box alerts. Every SAR, every investigation, every decision needs a clear, auditable reasoning chain that your compliance team can stand behind.</p>
+            </div>
+          </div>
+          <div class="belief-point animate-on-scroll">
+            <div class="bp-number">03</div>
+            <div>
+              <h4>Out-of-the-box matters — but so does your context</h4>
+              <p>We ship proven, pre-built typology models (FATF, Wolfsberg compliant). But we also understand your specific business context and tune them to your data, risk appetite, and geography.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="belief__visual animate-on-scroll">
+        <div class="b-visual-card">
+          <div class="bvc-header">ContexQ Detects What Rules Miss</div>
+          <div class="bvc-comparison">
+            <div class="bvc-col">
+              <div class="bvc-col-title red">Rules-Based System</div>
+              <div class="bvc-item bvc-miss">Transaction A → Alert</div>
+              <div class="bvc-item bvc-miss">Transaction B → No Alert</div>
+              <div class="bvc-item bvc-miss">Transaction C → No Alert</div>
+              <div class="bvc-item bvc-miss">Transaction D → No Alert</div>
+              <div class="bvc-note red">Ring invisible — each txn below threshold</div>
+            </div>
+            <div class="bvc-arrow-col">→</div>
+            <div class="bvc-col">
+              <div class="bvc-col-title blue">ContexQ Graph</div>
+              <div class="bvc-item bvc-detect">A ↔ B ↔ C ↔ D</div>
+              <div class="bvc-item bvc-detect">Shared beneficiary</div>
+              <div class="bvc-item bvc-detect">Circular flow detected</div>
+              <div class="bvc-item bvc-detect">3-hop network match</div>
+              <div class="bvc-note blue">Ring detected → Case opened</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== GLOBAL CHALLENGES ========== -->
+<section class="section section--light challenges">
+  <div class="container">
+    <div class="section-label" style="text-align:center">GLOBAL CHALLENGES WE'VE HEARD</div>
+    <h2 class="section-title" style="text-align:center">What Banks Around the World Are Telling Us</h2>
+    <p class="section-sub">These are the real pain points ContexQ was built to solve — sourced directly from compliance officers, risk heads, and data teams at tier-1 and tier-2 banks globally.</p>
+    <div class="challenge-grid">
+      <div class="challenge-card animate-on-scroll">
+        <div class="cc-quote">"</div>
+        <p>We have 47 different data sources for customer information. By the time we try to link them for an investigation, the opportunity to act has passed.</p>
+        <div class="cc-source">Head of Financial Crime, Global Tier-1 Bank</div>
+      </div>
+      <div class="challenge-card animate-on-scroll">
+        <div class="cc-quote">"</div>
+        <p>Our false positive rate is over 95%. Analysts spend all day clearing noise instead of investigating real risk. We're burning out our best people.</p>
+        <div class="cc-source">AML Operations Director, Regional Bank</div>
+      </div>
+      <div class="challenge-card animate-on-scroll">
+        <div class="cc-quote">"</div>
+        <p>Regulators are asking us to explain every alert. Our current system gives us a score, not a reason. That's a compliance liability we can't afford.</p>
+        <div class="cc-source">Chief Compliance Officer, Investment Bank</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== HOW IT WORKS: PAIN → SOLUTION ========== -->
+<section class="section section--white pain-solution">
+  <div class="container">
+    <div class="pain-solution__header">
+      <div class="section-label">HOW CONTEXQ SOLVES IT</div>
+      <h2 class="section-title">From Pain Point <span class="gradient-text">to Resolution</span></h2>
+      <p class="section-sub">Click each challenge to see exactly how ContexQ addresses it — with specific capabilities, not generic claims.</p>
+    </div>
+    <div class="accordion-grid">
+      <div class="accordion-item">
+        <button class="accordion-trigger">
+          <span>Challenge 1: Invisible Money Laundering Networks</span>
+          <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <div class="ab-grid">
+              <div class="ab-col problem">
+                <h5>The Problem</h5>
+                <p>Layering schemes, smurfing, and round-tripping exploit siloed monitoring. Each transaction looks clean in isolation. Only the network reveals the crime.</p>
+              </div>
+              <div class="ab-col solution">
+                <h5>ContexQ Solution</h5>
+                <p>Real-time entity graph connects accounts, beneficial owners, and counterparties. Graph traversal algorithms detect circular flows, fan-in/fan-out patterns, and shared infrastructure across thousands of related entities.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger">
+          <span>Challenge 2: 95%+ False Positive Rate Burning Analyst Capacity</span>
+          <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <div class="ab-grid">
+              <div class="ab-col problem">
+                <h5>The Problem</h5>
+                <p>Rules-based threshold alerts generate overwhelming noise. Analysts spend 80%+ of their time clearing alerts that aren't suspicious — a massive cost and morale drain.</p>
+              </div>
+              <div class="ab-col solution">
+                <h5>ContexQ Solution</h5>
+                <p>Contextual AI enriches every alert with entity graph context, historical behavior, and peer-group comparison. Alerts are ranked by true risk — only the top 5% require urgent human review, with full context pre-loaded.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger">
+          <span>Challenge 3: Regulators Demanding Explainable Decisions</span>
+          <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <div class="ab-grid">
+              <div class="ab-col problem">
+                <h5>The Problem</h5>
+                <p>ML models produce risk scores without explanations. When regulators or courts demand justification for a SAR or a de-risking decision, black-box AI is a liability — not an asset.</p>
+              </div>
+              <div class="ab-col solution">
+                <h5>ContexQ Solution</h5>
+                <p>Every ContexQ decision includes a full explanation: which entities triggered the alert, what graph patterns matched, which typology was detected, and what data sources contributed. Audit-ready from day one.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger">
+          <span>Challenge 4: Slow, Manual Investigation Workflows</span>
+          <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <div class="ab-grid">
+              <div class="ab-col problem">
+                <h5>The Problem</h5>
+                <p>Investigators manually search across multiple systems to build an entity picture. Average time-to-investigate is 8+ hours per case, limiting throughput and creating regulatory deadline pressure.</p>
+              </div>
+              <div class="ab-col solution">
+                <h5>ContexQ Solution</h5>
+                <p>Auto-generated investigation packs pre-populate every case: entity graph visualization, related parties, transaction timeline, typology match, and recommended actions — reducing investigation time from hours to minutes.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== WHAT CUSTOMERS WANT TO SEE ========== -->
+<section class="section section--light cx-expectations">
+  <div class="container">
+    <div class="section-label" style="text-align:center">CUSTOMER EXPECTATIONS</div>
+    <h2 class="section-title" style="text-align:center">What Compliance Teams Actually Want <span class="gradient-text">to See</span></h2>
+    <div class="cx-grid">
+      <div class="cx-card animate-on-scroll">
+        <div class="cx-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#EFF6FF"/><path d="M6 16c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10S6 21.523 6 16z" stroke="#1a56db" stroke-width="1.5"/><path d="M12 16l3 3 5-6" stroke="#1a56db" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <h4>More real risk, less noise</h4>
+        <p>Compliance teams want to stop chasing false positives. They want alerts that are already pre-investigated, ranked, and contextualized — so every analyst minute goes to genuine risk.</p>
+        <div class="cx-metric">
+          <span class="cx-metric-val">95%</span>
+          <span class="cx-metric-label">of alerts auto-triaged</span>
+        </div>
+      </div>
+      <div class="cx-card animate-on-scroll">
+        <div class="cx-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#EFF6FF"/><path d="M8 12h16M8 16h12M8 20h8" stroke="#1a56db" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <h4>A complete picture, not a score</h4>
+        <p>A risk score without context is useless. Compliance teams need to see the entity network, the transaction flow, the typology match — assembled automatically, not searched manually.</p>
+        <div class="cx-metric">
+          <span class="cx-metric-val">10x</span>
+          <span class="cx-metric-label">faster investigation time</span>
+        </div>
+      </div>
+      <div class="cx-card animate-on-scroll">
+        <div class="cx-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#EFF6FF"/><path d="M10 22V12l6-4 6 4v10" stroke="#1a56db" stroke-width="1.5"/><rect x="13" y="16" width="6" height="6" rx="1" stroke="#1a56db" stroke-width="1.5"/></svg>
+        </div>
+        <h4>Defensible to regulators</h4>
+        <p>Every decision needs a clear, documented reasoning chain. Not just "the model scored it 0.87" — but which data, which entities, which pattern, and which regulatory typology triggered the alert.</p>
+        <div class="cx-metric">
+          <span class="cx-metric-val">100%</span>
+          <span class="cx-metric-label">decision explainability</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PROVEN IMPACT ========== -->
+<section class="section metrics">
+  <div class="container">
+    <div class="section-label light" style="text-align:center">CUSTOMER OUTCOMES</div>
+    <h2 class="section-title light" style="text-align:center">What Banks Achieve with ContexQ</h2>
+    <div class="metrics-grid" style="margin-top:3rem;">
+      <div class="metric animate-on-scroll"><div class="metric-value" data-target="30">0</div><div class="metric-suffix">%</div><div class="metric-label">Reduction in False Positives</div></div>
+      <div class="metric animate-on-scroll"><div class="metric-value" data-target="10">0</div><div class="metric-suffix">x</div><div class="metric-label">Faster Investigation</div></div>
+      <div class="metric animate-on-scroll"><div class="metric-value" data-target="50">0</div><div class="metric-suffix">M+</div><div class="metric-label">Fraud Prevented ($)</div></div>
+      <div class="metric animate-on-scroll"><div class="metric-value" data-target="6">0</div><div class="metric-suffix">wks</div><div class="metric-label">Time to First Value</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CTA ========== -->
+<section class="section cta-band">
+  <div class="container">
+    <div class="cta-band__inner">
+      <div class="section-label light">SEE IT IN ACTION</div>
+      <h2>See ContexQ Detect a<br/><span class="gradient-text">Financial Crime Ring</span></h2>
+      <p>In a 30-minute demo, we'll show you how ContexQ maps a real typology through your data — or use our synthetic banking dataset to see the graph in action immediately.</p>
+      <div class="cta-band__actions">
+        <a href="#" class="btn btn--primary btn--lg">Book a Demo</a>
+        <a href="#" class="btn btn--ghost btn--lg light">Download Solution Brief</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a href="index.html" class="nav__logo">
+          <span class="logo-mark">CQ</span>
+          <span class="logo-text">ContexQ</span>
+        </a>
+        <p>From Fragmented Data to Explainable Intelligence.</p>
+        <div class="footer__social">
+          <a href="#">Li</a><a href="#">Tw</a><a href="#">Gh</a>
+        </div>
+      </div>
+      <div class="footer__cols">
+        <div class="footer__col">
+          <h5>Platform</h5>
+          <a href="#">Entity Resolution</a>
+          <a href="#">Dynamic Graph</a>
+          <a href="#">Contextual AI</a>
+        </div>
+        <div class="footer__col">
+          <h5>Solutions</h5>
+          <a href="usecase.html">Financial Crime</a>
+          <a href="customer360.html">Customer 360</a>
+          <a href="supplychain.html">Supply Chain Risk</a>
+          <a href="kyc.html">KYC &amp; Compliance</a>
+        </div>
+        <div class="footer__col">
+          <h5>Company</h5>
+          <a href="#">About</a>
+          <a href="#">Careers</a>
+          <a href="#">Contact</a>
+        </div>
+        <div class="footer__col">
+          <h5>Resources</h5>
+          <a href="#">Documentation</a>
+          <a href="#">Case Studies</a>
+          <a href="#">Partners</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2025 ContexQ. All rights reserved.</span>
+      <div><a href="#">Privacy Policy</a><a href="#">Terms</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script src="usecase.js"></script>
+</body>
+</html>

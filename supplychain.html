@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Supply Chain Risk — ContexQ</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="usecase.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Syne:wght@400;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<nav class="nav" id="mainNav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo">
+      <span class="logo-mark">CQ</span>
+      <span class="logo-text">ContexQ</span>
+    </a>
+    <ul class="nav__links">
+      <li><a href="index.html">Overview</a></li>
+      <li class="has-dropdown">
+        <a href="sectors-hub.html">Sectors <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></a>
+        <div class="dropdown">
+          <a href="sectors-hub.html" style="font-weight:700;color:#1a56db;">&#11042; Interactive Sectors Hub</a>
+          <a href="sectors.html#banking">Banking &amp; Financial Services</a>
+          <a href="sectors.html#insurance">Insurance</a>
+          <a href="sectors.html#telecom">Telecom</a>
+          <a href="sectors.html#supply-chain">Supply Chain</a>
+          <a href="sectors.html#government">Government</a>
+        </div>
+      </li>
+      <li class="has-dropdown">
+        <a href="#" class="active">Solutions <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></a>
+        <div class="dropdown">
+          <a href="usecase.html">Financial Crime</a>
+          <a href="customer360.html">Customer 360</a>
+          <a href="supplychain.html" class="active">Supply Chain Risk</a>
+          <a href="kyc.html">KYC &amp; Compliance</a>
+        </div>
+      </li>
+      <li><a href="#">Platform</a></li>
+      <li><a href="#">Resources</a></li>
+    </ul>
+    <div class="nav__cta">
+      <a href="#" class="btn btn--ghost">Sign In</a>
+      <a href="#" class="btn btn--primary">Request Demo</a>
+    </div>
+  </div>
+</nav>
+
+<section class="uc-hero">
+  <div class="container">
+    <div class="uc-hero__content">
+      <div class="breadcrumb animate-in" data-delay="0">
+        <a href="sectors-hub.html">All Sectors</a>
+        <span>/</span>
+        <span>Supply Chain Risk</span>
+      </div>
+      <div class="section-label light animate-in" data-delay="50">USE CASE</div>
+      <h1 class="animate-in" data-delay="100">
+        See Your Entire Supply Network <span class="gradient-text">Before Disruption Strikes</span>
+      </h1>
+      <p class="animate-in" data-delay="200">
+        Supply chain failures rarely start at Tier 1. They start at Tier 3 — a sub-supplier nobody in procurement knows. ContexQ maps your full supplier network, screens for risk, and alerts you weeks before failures cascade.
+      </p>
+      <div class="uc-hero__actions animate-in" data-delay="300">
+        <a href="#" class="btn btn--primary btn--lg">Request a Demo</a>
+        <a href="#" class="btn btn--ghost btn--lg light">Download Solution Brief</a>
+      </div>
+      <div class="uc-hero__stats animate-in" data-delay="400">
+        <div class="uh-stat"><div class="uh-stat-val">100%</div><div class="uh-stat-label">Tier N Visibility</div></div>
+        <div class="uh-stat"><div class="uh-stat-val">3x</div><div class="uh-stat-label">Earlier Risk Detection</div></div>
+        <div class="uh-stat"><div class="uh-stat-val">70%</div><div class="uh-stat-label">Reduction in Crisis Sourcing</div></div>
+      </div>
+    </div>
+    <div class="uc-hero__visual animate-in" data-delay="200">
+      <div class="uc-graph-demo">
+        <div class="ugd-title">Supplier Network Risk Map</div>
+        <canvas id="fraudGraph"></canvas>
+        <div class="ugd-legend">
+          <span class="legend-dot suspicious"></span>High Risk Supplier
+          <span class="legend-dot normal"></span>Tier 1 Supplier
+          <span class="legend-dot flagged"></span>ESG / Sanctions Flag
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--white belief">
+  <div class="container">
+    <div class="belief__inner">
+      <div class="belief__content">
+        <div class="section-label">OUR BELIEF</div>
+        <h2 class="section-title">What We Believe About <span class="gradient-text">Supply Chain Risk</span></h2>
+        <div class="belief-points">
+          <div class="belief-point animate-on-scroll">
+            <div class="bp-number">01</div>
+            <div>
+              <h4>Disruptions start where visibility ends</h4>
+              <p>Tier 1 suppliers are well-managed. The risk is in the sub-tiers — the single-source component maker, the sanctioned subsidiary, the financially distressed supplier nobody in procurement has heard of.</p>
+            </div>
+          </div>
+          <div class="belief-point animate-on-scroll">
+            <div class="bp-number">02</div>
+            <div>
+              <h4>ESG and sanctions hide behind ownership chains</h4>
+              <p>A supplier may pass your screening at face value while owning subsidiaries with ESG violations, government ownership, or sanctions exposure. Ownership graph traversal is the only way to find them.</p>
+            </div>
+          </div>
+          <div class="belief-point animate-on-scroll">
+            <div class="bp-number">03</div>
+            <div>
+              <h4>Early warning beats crisis response every time</h4>
+              <p>The cost of reactive sourcing during a crisis is 5-10x the cost of continuous monitoring. ContexQ watches your supplier entities for financial distress signals, news events, and operational changes — continuously.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="belief__visual animate-on-scroll">
+        <div class="b-visual-card">
+          <div class="bvc-header">ContexQ Sees What Tier-1 Audits Miss</div>
+          <div class="bvc-comparison">
+            <div class="bvc-col">
+              <div class="bvc-col-title red">Traditional Procurement</div>
+              <div class="bvc-item bvc-miss">Tier 1: Audited</div>
+              <div class="bvc-item bvc-miss">Tier 2: Partially visible</div>
+              <div class="bvc-item bvc-miss">Tier 3: Unknown</div>
+              <div class="bvc-item bvc-miss">Tier 4: Invisible</div>
+              <div class="bvc-note red">Risk discovered after failure</div>
+            </div>
+            <div class="bvc-arrow-col">&#8594;</div>
+            <div class="bvc-col">
+              <div class="bvc-col-title blue">ContexQ Network Map</div>
+              <div class="bvc-item bvc-detect">Full Tier N graph</div>
+              <div class="bvc-item bvc-detect">Ownership traversal</div>
+              <div class="bvc-item bvc-detect">Real-time risk scoring</div>
+              <div class="bvc-item bvc-detect">ESG + sanctions screen</div>
+              <div class="bvc-note blue">Risk flagged weeks early</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--light challenges">
+  <div class="container">
+    <div class="section-label" style="text-align:center">GLOBAL CHALLENGES WE'VE HEARD</div>
+    <h2 class="section-title" style="text-align:center">What Procurement and Operations Leaders Are Telling Us</h2>
+    <p class="section-sub">Real pain points from CPOs, COOs, and supply chain risk teams at global manufacturers and financial institutions.</p>
+    <div class="challenge-grid">
+      <div class="challenge-card animate-on-scroll">
+        <div class="cc-quote">"</div>
+        <p>We had a critical semiconductor shortage because a Tier-4 supplier we didn't know existed was sanctioned. By the time we found out, our production line had stopped.</p>
+        <div class="cc-source">Chief Procurement Officer, Global Electronics Manufacturer</div>
+      </div>
+      <div class="challenge-card animate-on-scroll">
+        <div class="cc-quote">"</div>
+        <p>Our ESG screening only covers direct suppliers. But our investors and regulators want Tier N accountability. We're exposed to reputational risk we cannot even see.</p>
+        <div class="cc-source">Head of Sustainability, FTSE 100 Company</div>
+      </div>
+      <div class="challenge-card animate-on-scroll">
+        <div class="cc-quote">"</div>
+        <p>We spend 30% of procurement budget on crisis sourcing. Every time a supplier fails it's a scramble. We know the signals were there — we just couldn't see them in time.</p>
+        <div class="cc-source">VP Operations, Global Financial Services Firm</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--white pain-solution">
+  <div class="container">
+    <div class="pain-solution__header">
+      <div class="section-label">HOW CONTEXQ SOLVES IT</div>
+      <h2 class="section-title">From Pain Point <span class="gradient-text">to Resolution</span></h2>
+      <p class="section-sub">Click each challenge to see exactly how ContexQ addresses it.</p>
+    </div>
+    <div class="accordion-grid">
+      <div class="accordion-item">
+        <button class="accordion-trigger">
+          <span>Challenge 1: Zero Visibility Beyond Tier 1</span>
+          <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <div class="ab-grid">
+              <div class="ab-col problem"><h5>The Problem</h5><p>Tier 2, 3, and 4 supplier dependencies are completely opaque. Companies have no way to see concentration risk, geographic risk, or single-source exposure beyond direct relationships.</p></div>
+              <div class="ab-col solution"><h5>ContexQ Solution</h5><p>Entity graph ingests corporate registry data, trade data, and supplier disclosures to automatically map the full multi-tier supplier network. Risk is scored at every node with real-time updates as supply chain changes occur.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger">
+          <span>Challenge 2: Hidden Sanctions and ESG Exposure</span>
+          <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <div class="ab-grid">
+              <div class="ab-col problem"><h5>The Problem</h5><p>Sanctioned entities and ESG violations hide behind layers of subsidiaries and beneficial owners that name-only screening completely misses.</p></div>
+              <div class="ab-col solution"><h5>ContexQ Solution</h5><p>Ownership graph traversal screens the full corporate family tree against sanctions lists, ESG registries, and beneficial owner databases. Continuous monitoring triggers alerts when ownership changes expose new risk.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger">
+          <span>Challenge 3: No Early Warning for Supplier Distress</span>
+          <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <div class="ab-grid">
+              <div class="ab-col problem"><h5>The Problem</h5><p>Operations teams discover supplier distress when deliveries fail. The signals — late filings, court actions, news events, delivery pattern changes — existed weeks earlier but were invisible.</p></div>
+              <div class="ab-col solution"><h5>ContexQ Solution</h5><p>Continuous entity monitoring watches financial filings, news sources, court records, and operational signals for each supplier entity. Distress scores update in real time, triggering alerts and sourcing recommendations weeks before failure.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger">
+          <span>Challenge 4: Procurement Fraud and Related-Party Risk</span>
+          <svg class="chevron" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <div class="accordion-body">
+          <div class="accordion-body-inner">
+            <div class="ab-grid">
+              <div class="ab-col problem"><h5>The Problem</h5><p>Shell companies, related-party vendor relationships, and invoice fraud go undetected because vendor and employee data live in separate, unlinked systems.</p></div>
+              <div class="ab-col solution"><h5>ContexQ Solution</h5><p>Vendor entity resolution and ownership graph automatically surfaces related-party relationships between vendors and employees, suspicious award patterns, and invoice anomalies — with full evidence trails for audit and investigation.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--light cx-expectations">
+  <div class="container">
+    <div class="section-label" style="text-align:center">CUSTOMER EXPECTATIONS</div>
+    <h2 class="section-title" style="text-align:center">What Supply Chain Teams Actually Want <span class="gradient-text">to See</span></h2>
+    <div class="cx-grid">
+      <div class="cx-card animate-on-scroll">
+        <div class="cx-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#EFF6FF"/><path d="M6 16a10 10 0 1020 0 10 10 0 00-20 0z" stroke="#1a56db" stroke-width="1.5"/><path d="M16 10v6l4 2" stroke="#1a56db" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <h4>Full network map, not just Tier 1</h4>
+        <p>Procurement teams want to see every supplier relationship — all the way down to the raw material level — on a single, navigable risk map they can act on immediately.</p>
+        <div class="cx-metric"><span class="cx-metric-val">100%</span><span class="cx-metric-label">sub-tier visibility achieved</span></div>
+      </div>
+      <div class="cx-card animate-on-scroll">
+        <div class="cx-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#EFF6FF"/><path d="M8 24V8h4v16H8zm6-8v8h4v-8h-4zm6-5v13h4V11h-4z" fill="#1a56db" opacity="0.6"/></svg></div>
+        <h4>Early warnings, not post-mortems</h4>
+        <p>Operations leaders want alerts when a supplier's financial health deteriorates or ownership changes — not a report explaining why the production line stopped.</p>
+        <div class="cx-metric"><span class="cx-metric-val">3x</span><span class="cx-metric-label">earlier risk detection</span></div>
+      </div>
+      <div class="cx-card animate-on-scroll">
+        <div class="cx-icon"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#EFF6FF"/><path d="M10 22V12l6-4 6 4v10" stroke="#1a56db" stroke-width="1.5"/><rect x="13" y="16" width="6" height="6" rx="1" stroke="#1a56db" stroke-width="1.5"/></svg></div>
+        <h4>Defensible ESG and sanctions compliance</h4>
+        <p>Sustainability and compliance teams need audit-ready evidence that every supplier in the network has been screened — not just the ones they directly contract with.</p>
+        <div class="cx-metric"><span class="cx-metric-val">100%</span><span class="cx-metric-label">supply chain screened</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section metrics">
+  <div class="container">
+    <div class="section-label light" style="text-align:center">CUSTOMER OUTCOMES</div>
+    <h2 class="section-title light" style="text-align:center">What Enterprises Achieve with ContexQ Supply Chain</h2>
+    <div class="metrics-grid" style="margin-top:3rem;">
+      <div class="metric animate-on-scroll"><div class="metric-value" data-target="100">0</div><div class="metric-suffix">%</div><div class="metric-label">Tier N Supplier Visibility</div></div>
+      <div class="metric animate-on-scroll"><div class="metric-value" data-target="70">0</div><div class="metric-suffix">%</div><div class="metric-label">Reduction in Crisis Sourcing</div></div>
+      <div class="metric animate-on-scroll"><div class="metric-value" data-target="3">0</div><div class="metric-suffix">x</div><div class="metric-label">Earlier Risk Detection</div></div>
+      <div class="metric animate-on-scroll"><div class="metric-value" data-target="6">0</div><div class="metric-suffix">wks</div><div class="metric-label">Time to Full Deployment</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section cta-band">
+  <div class="container">
+    <div class="cta-band__inner">
+      <div class="section-label light">SEE IT IN ACTION</div>
+      <h2>See ContexQ Map Your<br/><span class="gradient-text">Full Supplier Network</span></h2>
+      <p>In a 30-minute demo, we'll map your Tier N supplier network and identify concentration risks and ESG exposure your current tools cannot see.</p>
+      <div class="cta-band__actions">
+        <a href="#" class="btn btn--primary btn--lg">Book a Demo</a>
+        <a href="#" class="btn btn--ghost btn--lg light">Download Solution Brief</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a href="index.html" class="nav__logo"><span class="logo-mark">CQ</span><span class="logo-text">ContexQ</span></a>
+        <p>From Fragmented Data to Explainable Intelligence.</p>
+        <div class="footer__social"><a href="#">Li</a><a href="#">Tw</a><a href="#">Gh</a></div>
+      </div>
+      <div class="footer__cols">
+        <div class="footer__col"><h5>Platform</h5><a href="#">Entity Resolution</a><a href="#">Dynamic Graph</a><a href="#">Contextual AI</a></div>
+        <div class="footer__col"><h5>Solutions</h5><a href="usecase.html">Financial Crime</a><a href="customer360.html">Customer 360</a><a href="supplychain.html">Supply Chain Risk</a><a href="kyc.html">KYC &amp; Compliance</a></div>
+        <div class="footer__col"><h5>Company</h5><a href="#">About</a><a href="#">Careers</a><a href="#">Contact</a></div>
+        <div class="footer__col"><h5>Resources</h5><a href="#">Documentation</a><a href="#">Case Studies</a><a href="#">Partners</a></div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>&copy; 2025 ContexQ. All rights reserved.</span>
+      <div><a href="#">Privacy Policy</a><a href="#">Terms</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script src="usecase.js"></script>
+</body>
+</html>

@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ContexQ — From Fragmented Data to Explainable Intelligence</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Syne:wght@400;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ========== NAVIGATION ========== -->
+<nav class="nav" id="mainNav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo">
+      <span class="logo-mark">CQ</span>
+      <span class="logo-text">ContexQ</span>
+    </a>
+    <ul class="nav__links">
+      <li><a href="index.html" class="active">Overview</a></li>
+      <li class="has-dropdown">
+        <a href="sectors-hub.html">Sectors <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></a>
+        <div class="dropdown">
+          <a href="sectors-hub.html" style="font-weight:700;color:#1a56db;">⬡ Interactive Sectors Hub</a>
+          <a href="sectors.html#banking">Banking &amp; Financial Services</a>
+          <a href="sectors.html#insurance">Insurance</a>
+          <a href="sectors.html#telecom">Telecom</a>
+          <a href="sectors.html#supply-chain">Supply Chain</a>
+          <a href="sectors.html#government">Government</a>
+        </div>
+      </li>
+      <li class="has-dropdown">
+        <a href="#">Solutions <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></a>
+        <div class="dropdown">
+          <a href="usecase.html">Financial Crime</a>
+          <a href="customer360.html">Customer 360</a>
+          <a href="supplychain.html">Supply Chain Risk</a>
+          <a href="kyc.html">KYC &amp; Compliance</a>
+        </div>
+      </li>
+      <li><a href="#">Platform</a></li>
+      <li><a href="#">Resources</a></li>
+    </ul>
+    <div class="nav__cta">
+      <a href="#" class="btn btn--ghost">Sign In</a>
+      <a href="#" class="btn btn--primary">Request Demo</a>
+    </div>
+    <button class="nav__hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <div class="hero__bg">
+    <canvas id="networkCanvas"></canvas>
+    <div class="hero__gradient-overlay"></div>
+  </div>
+  <div class="hero__content">
+    <div class="hero__tag animate-in" data-delay="0">
+      <span class="tag-dot"></span>
+      Contextual Decision Intelligence
+    </div>
+    <h1 class="hero__headline animate-in" data-delay="100">
+      From Fragmented Data<br/>to <span class="gradient-text">Explainable Intelligence</span>
+    </h1>
+    <p class="hero__sub animate-in" data-delay="200">
+      ContexQ transforms enterprise data into a live decision engine — connecting, resolving, and activating context at scale.
+    </p>
+    <div class="hero__actions animate-in" data-delay="300">
+      <a href="#" class="btn btn--primary btn--lg">Request a Demo</a>
+      <a href="sectors-hub.html" class="btn btn--ghost btn--lg light">Explore Our Sectors</a>
+    </div>
+    <div class="hero__social-proof animate-in" data-delay="400">
+      <span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="8" fill="#1a56db"/><path d="M4.5 8.5l2.5 2.5 4.5-5" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg> 50+ Enterprise Deployments</span>
+      <span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="8" fill="#1a56db"/><path d="M4.5 8.5l2.5 2.5 4.5-5" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg> 8 in Fortune 100</span>
+      <span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="8" fill="#1a56db"/><path d="M4.5 8.5l2.5 2.5 4.5-5" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg> $50M+ Revenue Protected</span>
+    </div>
+  </div>
+  <div class="hero__scroll-hint">
+    <span>Scroll to explore</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ========== COST OF CONTEXT GAP ========== -->
+<section class="section section--white cost-gap">
+  <div class="container">
+    <div class="section-label">THE PROBLEM</div>
+    <h2 class="section-title">The Context Gap is <span class="gradient-text">Costing You Millions</span></h2>
+    <p class="section-sub">Enterprises are drowning in data but starving for context. Traditional MDM and analytics tools fail to connect the dots between fragmented entities, leading to poor decisions and hidden risks.</p>
+    <div class="pain-grid">
+      <div class="pain-card animate-on-scroll">
+        <div class="pain-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#EFF6FF"/><path d="M8 24V8h6v16H8zm10-10v10h6V14h-6z" fill="#1a56db"/></svg>
+        </div>
+        <h3>Siloed Data</h3>
+        <p>Scattered data in CRM, transactional, third-party silos that never talk to each other — the origin of all risk.</p>
+      </div>
+      <div class="pain-card animate-on-scroll">
+        <div class="pain-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#EFF6FF"/><path d="M16 6L6 26h20L16 6z" fill="none" stroke="#1a56db" stroke-width="2"/><path d="M16 14v5M16 21v1" stroke="#1a56db" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Opaque Decisions</h3>
+        <p>AI makes predictions without explanation. Your audit team and regulators need to understand why — not just what.</p>
+      </div>
+      <div class="pain-card animate-on-scroll">
+        <div class="pain-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#EFF6FF"/><circle cx="16" cy="16" r="8" stroke="#1a56db" stroke-width="2"/><path d="M16 10v6l4 2" stroke="#1a56db" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Latency Lag</h3>
+        <p>By the time data is cleansed and integrated, the question to act on is lost. Real-time demands real resolution.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PLATFORM CAPABILITIES ========== -->
+<section class="section section--light capabilities">
+  <div class="container">
+    <div class="section-label">THE PLATFORM</div>
+    <h2 class="section-title">Built for Complexity, <span class="gradient-text">Designed for Clarity</span></h2>
+    <div class="tabs-wrapper">
+      <div class="tabs">
+        <button class="tab active" data-tab="enterprise">Enterprise</button>
+        <button class="tab" data-tab="banking">Banking</button>
+        <button class="tab" data-tab="insurance">Insurance</button>
+      </div>
+    </div>
+    <div class="capabilities-grid">
+      <div class="cap-card animate-on-scroll">
+        <div class="cap-icon blue">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 4C8.48 4 4 8.48 4 14s4.48 10 10 10 10-4.48 10-10S19.52 4 14 4zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z" fill="#1a56db"/></svg>
+        </div>
+        <h3>Entity Resolution</h3>
+        <p>Automatically resolve millions of entity references across disparate sources. One golden record per customer, account, or asset.</p>
+        <div class="cap-visual er-visual">
+          <div class="node node--main">John D.</div>
+          <div class="node node--alt">J. Doe</div>
+          <div class="node node--alt">John Doe</div>
+          <div class="connector connector--1"></div>
+          <div class="connector connector--2"></div>
+          <div class="node node--resolved">Golden Record</div>
+        </div>
+      </div>
+      <div class="cap-card animate-on-scroll">
+        <div class="cap-icon blue">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M4 14h4l3-8 4 16 3-10 2 4h4" stroke="#1a56db" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Dynamic Graph</h3>
+        <p>Explore entity connections in real-time across billions of relationships. Surface hidden risk through network traversal.</p>
+        <div class="cap-visual graph-visual">
+          <div class="graph-node gn-1"></div>
+          <div class="graph-node gn-2"></div>
+          <div class="graph-node gn-3"></div>
+          <div class="graph-node gn-4"></div>
+          <div class="graph-node gn-5"></div>
+          <svg class="graph-svg" viewBox="0 0 200 120"><line x1="60" y1="40" x2="100" y2="60" stroke="#1a56db" stroke-width="1.5" opacity="0.4"/><line x1="140" y1="40" x2="100" y2="60" stroke="#1a56db" stroke-width="1.5" opacity="0.4"/><line x1="40" y1="90" x2="100" y2="60" stroke="#1a56db" stroke-width="1.5" opacity="0.4"/><line x1="160" y1="90" x2="100" y2="60" stroke="#1a56db" stroke-width="1.5" opacity="0.4"/></svg>
+        </div>
+      </div>
+      <div class="cap-card animate-on-scroll">
+        <div class="cap-icon blue">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="4" y="4" width="8" height="8" rx="2" fill="#1a56db" opacity="0.3"/><rect x="16" y="4" width="8" height="8" rx="2" fill="#1a56db" opacity="0.6"/><rect x="4" y="16" width="8" height="8" rx="2" fill="#1a56db" opacity="0.6"/><rect x="16" y="16" width="8" height="8" rx="2" fill="#1a56db"/></svg>
+        </div>
+        <h3>Contextual AI</h3>
+        <p>Deploy AI models that explain their reasoning. Every decision comes with an audit trail your compliance team can trust.</p>
+        <div class="cap-visual ai-visual">
+          <div class="score-bar"><span>Risk Score</span><div class="bar"><div class="bar-fill" style="width:72%"></div></div><span class="score-val">72</span></div>
+          <div class="score-bar"><span>Confidence</span><div class="bar"><div class="bar-fill green" style="width:89%"></div></div><span class="score-val">89%</span></div>
+          <div class="score-bar"><span>Explainability</span><div class="bar"><div class="bar-fill" style="width:95%"></div></div><span class="score-val">High</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== METRICS ========== -->
+<section class="section metrics">
+  <div class="container">
+    <div class="section-label light">PROVEN IMPACT AT SCALE</div>
+    <p class="metrics-sub">Trusted by 500+ deployments worldwide</p>
+    <div class="metrics-grid">
+      <div class="metric animate-on-scroll">
+        <div class="metric-value" data-target="30">0</div>
+        <div class="metric-suffix">%</div>
+        <div class="metric-label">Reduction in False Positives</div>
+      </div>
+      <div class="metric animate-on-scroll">
+        <div class="metric-value" data-target="10">0</div>
+        <div class="metric-suffix">x</div>
+        <div class="metric-label">Faster Decision Making</div>
+      </div>
+      <div class="metric animate-on-scroll">
+        <div class="metric-value" data-target="50">0</div>
+        <div class="metric-suffix">M+</div>
+        <div class="metric-label">Revenue Protected</div>
+      </div>
+      <div class="metric animate-on-scroll">
+        <div class="metric-value" data-target="360">0</div>
+        <div class="metric-suffix">°</div>
+        <div class="metric-label">Customer View</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== DECISION WORKFLOWS ========== -->
+<section class="section section--white workflows">
+  <div class="container">
+    <div class="section-label">USE CASES</div>
+    <h2 class="section-title">Decision <span class="gradient-text">Workflows</span></h2>
+    <p class="section-sub">Prebuilt templates for common enterprise challenges.</p>
+    <div class="workflow-grid">
+      <div class="workflow-card animate-on-scroll" onclick="window.location='usecase.html'">
+        <div class="wf-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#EFF6FF"/><path d="M8 16a8 8 0 1116 0 8 8 0 01-16 0z" stroke="#1a56db" stroke-width="2"/><path d="M13 13l6 6M19 13l-6 6" stroke="#1a56db" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Financial Crime</h3>
+        <p>Detect money laundering, fraud rings, and sanctions violations with network-aware AI that connects the dots.</p>
+        <a href="usecase.html" class="wf-link">Learn more <svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+      </div>
+      <div class="workflow-card animate-on-scroll" onclick="window.location='customer360.html'">
+        <div class="wf-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#EFF6FF"/><circle cx="16" cy="12" r="4" stroke="#1a56db" stroke-width="2"/><path d="M8 28c0-4.418 3.582-8 8-8s8 3.582 8 8" stroke="#1a56db" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Customer 360</h3>
+        <p>Build a unified, real-time customer profile across all touchpoints. Enable hyper-personalization at enterprise scale.</p>
+        <a href="customer360.html" class="wf-link">Learn more <svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+      </div>
+      <div class="workflow-card animate-on-scroll" onclick="window.location='supplychain.html'">
+        <div class="wf-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#EFF6FF"/><path d="M6 26L16 6l10 20H6z" stroke="#1a56db" stroke-width="2" stroke-linejoin="round"/><path d="M16 16v4" stroke="#1a56db" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Supply Chain Risk</h3>
+        <p>Map your entire supplier network, detect concentration risks, and get early warnings before disruptions cascade.</p>
+        <a href="supplychain.html" class="wf-link">Learn more <svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SECTORS ========== -->
+<section class="section section--light sectors-preview">
+  <div class="container">
+    <div class="section-label">INDUSTRIES WE SERVE</div>
+    <h2 class="section-title">Our <span class="gradient-text">Sectors</span></h2>
+    <div class="sectors-layout">
+      <div class="sectors-nav">
+        <button class="sector-btn active" data-sector="banking">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="8" width="16" height="10" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M10 2l8 6H2l8-6z" stroke="currentColor" stroke-width="1.5"/></svg>
+          Banking
+        </button>
+        <button class="sector-btn" data-sector="insurance">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2L3 6v5c0 4.5 3 8 7 9 4-1 7-4.5 7-9V6l-7-4z" stroke="currentColor" stroke-width="1.5"/></svg>
+          Insurance
+        </button>
+        <button class="sector-btn" data-sector="telecom">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M5 10a5 5 0 0110 0M2 10a8 8 0 0116 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Telecom
+        </button>
+        <button class="sector-btn" data-sector="supply">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M2 6h16M2 10h16M2 14h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="6" y="3" width="8" height="14" rx="1" stroke="currentColor" stroke-width="1.5"/></svg>
+          Supply Chain
+        </button>
+        <button class="sector-btn" data-sector="government">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="9" width="14" height="9" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M10 2L1 9h18L10 2z" stroke="currentColor" stroke-width="1.5"/></svg>
+          Government
+        </button>
+        <a href="sectors.html" class="sectors-explore-link">View all sectors →</a>
+      </div>
+      <div class="sectors-content">
+        <div class="sector-panel active" data-panel="banking">
+          <h3>Banking &amp; Financial Services</h3>
+          <p>The financial services sector generates enormous volumes of transactional data. ContexQ turns this into a competitive advantage — resolving customer identities across channels, detecting fraud rings before losses occur, and delivering compliant, auditable AI decisions.</p>
+          <ul class="sector-features">
+            <li>Real-time AML transaction monitoring</li>
+            <li>360-degree customer risk profiling</li>
+            <li>Sanctions &amp; PEP screening</li>
+            <li>Correspondent banking risk</li>
+          </ul>
+          <a href="sectors.html#banking" class="btn btn--primary">Explore Banking Use Cases</a>
+        </div>
+        <div class="sector-panel" data-panel="insurance">
+          <h3>Insurance</h3>
+          <p>Detect claims fraud, understand customer lifetime value, and accelerate underwriting decisions with contextual AI that connects claims, policies, and third-party signals.</p>
+          <ul class="sector-features">
+            <li>Claims fraud detection networks</li>
+            <li>Underwriting risk scoring</li>
+            <li>Customer portfolio analytics</li>
+            <li>Reinsurance exposure mapping</li>
+          </ul>
+          <a href="sectors.html#insurance" class="btn btn--primary">Explore Insurance Use Cases</a>
+        </div>
+        <div class="sector-panel" data-panel="telecom">
+          <h3>Telecom</h3>
+          <p>Resolve subscriber identities across products, detect SIM swap fraud, and build a unified network view that powers both fraud prevention and CX transformation.</p>
+          <ul class="sector-features">
+            <li>Subscriber identity resolution</li>
+            <li>SIM swap &amp; account takeover</li>
+            <li>Network topology risk</li>
+            <li>Revenue assurance</li>
+          </ul>
+          <a href="sectors.html#telecom" class="btn btn--primary">Explore Telecom Use Cases</a>
+        </div>
+        <div class="sector-panel" data-panel="supply">
+          <h3>Supply Chain</h3>
+          <p>Map your entire supplier ecosystem, detect concentration risks and ESG exposure, and get early warnings before third-party disruptions cascade into operational failures.</p>
+          <ul class="sector-features">
+            <li>Supplier network mapping</li>
+            <li>Concentration risk detection</li>
+            <li>ESG &amp; sanctions screening</li>
+            <li>Procurement fraud analytics</li>
+          </ul>
+          <a href="sectors.html#supply-chain" class="btn btn--primary">Explore Supply Chain Use Cases</a>
+        </div>
+        <div class="sector-panel" data-panel="government">
+          <h3>Government</h3>
+          <p>Combine public and private data sources to detect benefits fraud, improve citizen services, and enable national security intelligence at scale with full explainability.</p>
+          <ul class="sector-features">
+            <li>Benefits &amp; tax fraud detection</li>
+            <li>Citizen identity resolution</li>
+            <li>National security intelligence</li>
+            <li>Public procurement oversight</li>
+          </ul>
+          <a href="sectors.html#government" class="btn btn--primary">Explore Government Use Cases</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== WHY CONTEXQ ========== -->
+<section class="section section--white why">
+  <div class="container">
+    <div class="section-label">WHY CONTEXQ</div>
+    <h2 class="section-title">Not Just Another <span class="gradient-text">Data Platform</span></h2>
+    <div class="comparison-grid">
+      <div class="compare-col compare-col--traditional">
+        <div class="compare-header">Traditional MDM</div>
+        <ul>
+          <li class="bad">Batch processing — stale by design</li>
+          <li class="bad">Static master data with no relational context</li>
+          <li class="bad">Black box AI with no explanations</li>
+          <li class="bad">Built for high-latency IT workflows</li>
+          <li class="bad">Blind to cross-entity risk patterns</li>
+        </ul>
+      </div>
+      <div class="compare-col compare-col--contexq">
+        <div class="compare-header">ContexQ Platform</div>
+        <ul>
+          <li class="good">Real-time streaming resolution at scale</li>
+          <li class="good">Dynamic knowledge graph with live relationships</li>
+          <li class="good">Explainable AI — audit-ready from day one</li>
+          <li class="good">Business-speed decision workflows (OOB)</li>
+          <li class="good">Network-wide risk intelligence, end-to-end</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== DATA FABRIC ========== -->
+<section class="section data-fabric">
+  <div class="container">
+    <div class="fabric-content">
+      <div class="section-label light">THE MODERN DATA FABRIC</div>
+      <h2 class="section-title light">Sits on Top of Your <span class="gradient-text">Existing Data Lake</span></h2>
+      <p style="color:#94a3b8; margin-bottom:2rem; max-width:500px;">ContexQ doesn't replace your existing data investments. Our context layer connects, enriches, and activates your data — at any scale, across any business entities.</p>
+      <div class="fabric-features">
+        <div class="fabric-feature">
+          <div class="ff-icon"></div>
+          <div>
+            <strong>High Performance</strong>
+            <p>Process billions of records with sub-second entity resolution response times.</p>
+          </div>
+        </div>
+        <div class="fabric-feature">
+          <div class="ff-icon"></div>
+          <div>
+            <strong>Scalable Architecture</strong>
+            <p>Cloud-native, horizontally scalable across AWS, Azure, GCP and on-premise.</p>
+          </div>
+        </div>
+      </div>
+      <div class="fabric-logos">
+        <span>AWS</span><span>Azure</span><span>Snowflake</span><span>Databricks</span><span>Python</span>
+      </div>
+    </div>
+    <div class="fabric-visual">
+      <div class="fabric-diagram">
+        <div class="fd-layer fd-layer--1">Data Sources</div>
+        <div class="fd-arrow">↓</div>
+        <div class="fd-layer fd-layer--2 fd-highlight">ContexQ Context Layer</div>
+        <div class="fd-arrow">↓</div>
+        <div class="fd-layer fd-layer--3">Decision Workflows</div>
+        <div class="fd-connectors">
+          <div class="fd-conn">CRM</div>
+          <div class="fd-conn">ERP</div>
+          <div class="fd-conn">3rd Party</div>
+          <div class="fd-conn">Transactions</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TRUST & GOVERNANCE ========== -->
+<section class="section section--white trust">
+  <div class="container">
+    <div class="section-label">ENTERPRISE TRUST</div>
+    <h2 class="section-title">Enterprise-Grade Trust <span class="gradient-text">&amp; Governance</span></h2>
+    <div class="trust-grid">
+      <div class="trust-card animate-on-scroll">
+        <div class="trust-badge">SOC 2 Type II</div>
+        <p>Verified controls for security, availability, and confidentiality.</p>
+      </div>
+      <div class="trust-card animate-on-scroll">
+        <div class="trust-badge">GDPR &amp; CCPA</div>
+        <p>Privacy-by-design architecture with data lineage &amp; right-to-be-forgotten built in.</p>
+      </div>
+      <div class="trust-card animate-on-scroll">
+        <div class="trust-badge">ISO &amp; More</div>
+        <p>ISO 27001 certified. Continuous compliance monitoring across all environments.</p>
+      </div>
+      <div class="trust-card animate-on-scroll">
+        <div class="trust-badge">Audit Trails</div>
+        <p>Full explainability logs for every decision, every entity, every workflow — always.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== LATEST THINKING ========== -->
+<section class="section section--light thinking">
+  <div class="container">
+    <div class="section-label">INSIGHTS</div>
+    <h2 class="section-title">Latest <span class="gradient-text">Thinking</span></h2>
+    <div class="blog-grid">
+      <div class="blog-card animate-on-scroll">
+        <div class="blog-img" style="background: linear-gradient(135deg, #1a56db22, #1a56db44);">
+          <span class="blog-category">Whitepaper</span>
+        </div>
+        <div class="blog-body">
+          <h4>The Future of Entity Resolution in Banking</h4>
+          <p>How next-generation graph-based resolution is replacing legacy MDM in tier-1 banks.</p>
+          <a href="#" class="blog-link">Read more →</a>
+        </div>
+      </div>
+      <div class="blog-card animate-on-scroll">
+        <div class="blog-img" style="background: linear-gradient(135deg, #0f172a22, #1a56db33);">
+          <span class="blog-category">Use Case</span>
+        </div>
+        <div class="blog-body">
+          <h4>Global Insurer Saves $13M in Fraud Detection</h4>
+          <p>A top-5 global insurer deployed ContexQ's claims fraud network to stop organized rings.</p>
+          <a href="#" class="blog-link">Read more →</a>
+        </div>
+      </div>
+      <div class="blog-card animate-on-scroll">
+        <div class="blog-img" style="background: linear-gradient(135deg, #1a56db33, #0f172a22);">
+          <span class="blog-category">Case Study</span>
+        </div>
+        <div class="blog-body">
+          <h4>Building a Customer 360° View in 90 Days</h4>
+          <p>How a regional bank achieved enterprise-wide unified customer context in record time.</p>
+          <a href="#" class="blog-link">Read more →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CTA BAND ========== -->
+<section class="section cta-band">
+  <div class="container">
+    <div class="cta-band__inner">
+      <div class="section-label light">GET STARTED</div>
+      <h2>Ready to See Your Data<br/><span class="gradient-text">in Context?</span></h2>
+      <p>Join the leading enterprises using ContexQ to transform their decision intelligence.</p>
+      <div class="cta-band__actions">
+        <a href="#" class="btn btn--primary btn--lg">Request a Demo</a>
+        <a href="#" class="btn btn--ghost btn--lg light">Speak with an Expert</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a href="index.html" class="nav__logo">
+          <span class="logo-mark">CQ</span>
+          <span class="logo-text">ContexQ</span>
+        </a>
+        <p>From Fragmented Data to Explainable Intelligence. Enterprise-grade contextual AI for the world's most complex data challenges.</p>
+        <div class="footer__social">
+          <a href="#">Li</a><a href="#">Tw</a><a href="#">Gh</a>
+        </div>
+      </div>
+      <div class="footer__cols">
+        <div class="footer__col">
+          <h5>Platform</h5>
+          <a href="#">Entity Resolution</a>
+          <a href="#">Dynamic Graph</a>
+          <a href="#">Contextual AI</a>
+          <a href="#">Decision Workflows</a>
+        </div>
+        <div class="footer__col">
+          <h5>Solutions</h5>
+          <a href="usecase.html">Financial Crime</a>
+          <a href="customer360.html">Customer 360</a>
+          <a href="supplychain.html">Supply Chain Risk</a>
+          <a href="kyc.html">KYC &amp; Compliance</a>
+        </div>
+        <div class="footer__col">
+          <h5>Company</h5>
+          <a href="#">About</a>
+          <a href="#">Careers</a>
+          <a href="#">Blog</a>
+          <a href="#">Contact</a>
+        </div>
+        <div class="footer__col">
+          <h5>Resources</h5>
+          <a href="#">Documentation</a>
+          <a href="#">Case Studies</a>
+          <a href="#">Whitepapers</a>
+          <a href="#">Partners</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2025 ContexQ. All rights reserved.</span>
+      <div>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
